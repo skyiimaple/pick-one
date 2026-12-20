@@ -1,0 +1,42 @@
+{
+  "name": "pick-one",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.3",
+  "scripts": {
+    "dev:weapp": "taro build --type weapp --watch",
+    "build:weapp": "taro build --type weapp",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit",
+    "build:weapp:release": "TARO_APP_API_BASE_URL=https://api.vorkweb.cn taro build --type weapp",
+    "build": "taro build --type weapp",
+    "dev": "taro build --type weapp --watch"
+  },
+  "dependencies": {
+    "@tarojs/components": "4.3.0",
+    "@tarojs/helper": "4.3.0",
+    "@tarojs/runtime": "4.3.0",
+    "@tarojs/shared": "4.3.0",
+    "@tarojs/taro": "4.3.0",
+    "vue": "^3.5.0",
+    "@telosia/vork-sdk": "1.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.0",
+    "@tarojs/cli": "4.3.0",
+    "@tarojs/plugin-framework-vue3": "4.3.0",
+    "@tarojs/plugin-platform-weapp": "4.3.0",
+    "@tarojs/webpack5-runner": "4.3.0",
+    "@types/node": "^22.0.0",
+    "@vue/babel-plugin-jsx": "^1.2.5",
+    "@vue/compiler-sfc": "^3.5.0",
+    "babel-preset-taro": "4.3.0",
+    "sass": "^1.90.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.0",
+    "vue-tsc": "^3.1.0",
+    "webpack": "5.91.0"
+  }
+}
