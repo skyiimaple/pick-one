@@ -23,9 +23,6 @@ importers:
       '@tarojs/taro':
         specifier: 4.3.0
         version: 4.3.0(@tarojs/components@4.3.0(@tarojs/helper@4.3.0)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(lightningcss@1.33.0)(postcss@8.5.35)))(postcss@8.5.35)(rollup@3.30.0)(vue@3.5.48(typescript@5.9.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(lightningcss@1.33.0)(postcss@8.5.35)))(webpack@5.91.0(@swc/core@1.3.96)(lightningcss@1.33.0)(postcss@8.5.35)))(@tarojs/helper@4.3.0)(@tarojs/shared@4.3.0)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(lightningcss@1.33.0)(postcss@8.5.35)))(postcss@8.5.35)(rollup@3.30.0)(vue@3.5.48(typescript@5.9.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(lightningcss@1.33.0)(postcss@8.5.35)))(webpack@5.91.0(@swc/core@1.3.96)(lightningcss@1.33.0)(postcss@8.5.35))
-      '@telosia/vork-sdk':
-        specifier: 1.0.0
-        version: 1.0.0
       vue:
         specifier: ^3.5.0
         version: 3.5.48(typescript@5.9.3)
@@ -1662,18 +1659,6 @@ packages:
         optional: true
       stylus:
         optional: true
-
-  '@telosia/sdk@1.0.0':
-    resolution: {integrity: sha512-zSGFgJmEb2H+P7wryUfTcNQbIq92vekV7fMUrfrqxtE7TGlq5w44b4gq2m7itotXajfLQ7uatIQwp/6NY4DeCw==}
-
-  '@telosia/types@1.0.0':
-    resolution: {integrity: sha512-IVMmj/Kib5t0GopAu58DTJ/1KGAH6r7LhCsE8AkCHaYD6DG2WT70IgFFcxAnt2S8wTK2SEnd0gKrWbPGdJeN4A==}
-
-  '@telosia/vork-sdk@1.0.0':
-    resolution: {integrity: sha512-/ihB7fI5JpbzpCw1aELHYxAeTdWDEqd9BY3jXpu0AtsafPSF8t0dYv40kN80WCESe5XPdff+4hCakO03favPZw==}
-
-  '@telosia/vork-types@1.0.0':
-    resolution: {integrity: sha512-s7MuHorAq6SDOoDxiHA35nIpvd+U3H0eVvj4Fqqh7nUdk82IY2UIEYUeGHf0B6/AoRaOVFbOrkkx7EqqL4Ktng==}
 
   '@types/archy@0.0.31':
     resolution: {integrity: sha512-v+dxizsFVyXgD3EpFuqT9YjdEjbJmPxNf1QIX9ohZOhxh1ZF2yhqv3vYaeum9lg3VghhxS5S0a6yldN9J9lPEQ==}
@@ -7218,21 +7203,6 @@ snapshots:
       - uglify-js
       - utf-8-validate
       - webpack-cli
-
-  '@telosia/sdk@1.0.0':
-    dependencies:
-      '@telosia/types': 1.0.0
-
-  '@telosia/types@1.0.0': {}
-
-  '@telosia/vork-sdk@1.0.0':
-    dependencies:
-      '@telosia/sdk': 1.0.0
-      '@telosia/vork-types': 1.0.0
-
-  '@telosia/vork-types@1.0.0':
-    dependencies:
-      '@telosia/types': 1.0.0
 
   '@types/archy@0.0.31': {}
 

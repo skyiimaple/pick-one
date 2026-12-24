@@ -1,6 +1,11 @@
-import { ApiClientError, createApiClient } from '@telosia/vork-sdk/request'
 import Taro from '@tarojs/taro'
 import type { Restaurant } from '../shared/types'
+
+interface ApiEnvelope<T> {
+  success: boolean
+  message: string
+  data: T
+}
 
 export class ApiError extends Error {
   constructor(message: string) {
@@ -34,69 +39,54 @@ export const storage = {
   },
 }
 
-function headerRecord(headers?: HeadersInit): Record<string, string> {
-  const result: Record<string, string> = {}
-  if (!headers) return result
-  if (Array.isArray(headers)) {
-    for (const [key, value] of headers) result[key] = value
-    return result
-  }
-  if (typeof Headers !== 'undefined' && headers instanceof Headers) {
-    headers.forEach((value, key) => {
-      result[key] = value
-    })
-    return result
-  }
-  for (const [key, value] of Object.entries(headers)) result[key] = String(value)
-  return result
-}
-
-async function taroFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
-  const method = (init?.method ?? 'GET').toUpperCase()
-  let data: unknown
-  if (typeof init?.body === 'string' && init.body) {
-    try {
-      data = JSON.parse(init.body)
-    } catch {
-      data = init.body
-    }
-  }
-  const response = await Taro.request({
-    url: String(input),
-    method: method as 'GET' | 'POST',
-    data: data as Record<string, unknown> | undefined,
-    header: headerRecord(init?.headers),
-    timeout: 60000,
-  })
-  return {
-    status: response.statusCode,
-    ok: response.statusCode >= 200 && response.statusCode < 300,
-    json: async () => response.data,
-    body: null,
-  } as Response
+function isEnvelope<T>(value: unknown): value is ApiEnvelope<T> {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'success' in value &&
+    typeof (value as { success: unknown }).success === 'boolean' &&
+    'data' in value
+  )
 }
 
 export async function requestJson<T>(path: string, body?: unknown): Promise<T> {
   const base =
     typeof API_BASE_URL === 'string' ? API_BASE_URL.replace(/\/$/, '') : 'https://api.vorkweb.cn'
-  const client = createApiClient(base, taroFetch as typeof fetch)
+  const url = `${base}/${path.replace(/^\/+/, '')}`
+  let response: Taro.request.SuccessCallbackResult<unknown>
   try {
-    const envelope = await client.request<T>(path, {
+    response = await Taro.request({
+      url,
       method: body === undefined ? 'GET' : 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      data: body as Record<string, unknown> | undefined,
+      header: {
+        Accept: 'application/json',
+        'content-type': 'application/json',
+      },
+      timeout: 60000,
     })
-    if (!envelope) throw new ApiError('服务返回格式不正确')
-    return envelope.data
-  } catch (error) {
-    if (error instanceof ApiError) throw error
-    if (error instanceof ApiClientError) {
-      if (error.message.includes('格式') || error.message.includes('JSON'))
-        throw new ApiError('服务返回格式不正确')
-      throw new ApiError(error.message || '请求失败')
-    }
+  } catch {
     throw new ApiError('网络不通，请检查服务地址和微信合法域名配置')
   }
+
+  let payload: unknown = response.data
+  if (typeof payload === 'string') {
+    try {
+      payload = JSON.parse(payload)
+    } catch {
+      throw new ApiError('服务返回格式不正确')
+    }
+  }
+
+  if (!isEnvelope<T>(payload)) {
+    throw new ApiError('服务返回格式不正确')
+  }
+
+  if (response.statusCode < 200 || response.statusCode >= 300 || !payload.success) {
+    throw new ApiError(payload.message || '请求失败')
+  }
+
+  return payload.data
 }
 
 export async function openMap(place: Pick<Restaurant, 'name' | 'address' | 'location'>) {
