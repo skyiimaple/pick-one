@@ -1,8 +1,8 @@
 export default definePageConfig({
   enableShareAppMessage: true,
   enableShareTimeline: true,
-  navigationBarTitleText: '答案之书',
+  navigationBarTitleText: 'PickOne',
   navigationBarBackgroundColor: '#f7f6f1',
   navigationBarTextStyle: 'black',
-  backgroundColor: '#f7f6f1',
+  backgroundColor: '#efeee9',
 })

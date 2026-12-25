@@ -30,10 +30,10 @@ async function clear() {
     <view class="egg-dialog" role="dialog" aria-label="一点小默契" @tap.stop>
       <text class="egg-title">一点小默契</text>
       <text class="egg-copy"
-        >开启后，会统计你在两个页签成功做决定的次数。数据只保存在当前微信的小程序本地，不上传服务器。</text
+        >开启后，会统计你在「今天吃啥」和「抛硬币」成功做决定的次数。数据只保存在当前微信的小程序本地，不上传服务器。</text
       >
       <text class="egg-copy"
-        >下次重新打开时，会先展示决定次数更多的页签；次数相同或关闭时，先展示今天吃啥。底部顺序保持不变。</text
+        >你可以在这里随时查看或清空两项功能的本地决定次数。</text
       >
       <view class="egg-toggle"
         ><text>开启本地统计</text><switch :checked="stats.enabled" color="#f5a257" @change="toggle"

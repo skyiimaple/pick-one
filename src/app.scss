@@ -586,6 +586,8 @@ textarea.field {
   margin: 0 auto;
   z-index: 20;
   padding: 12px 16px 14px;
+  padding-bottom: calc(14px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
   background: #f7f6f1;
   border-top: 2px solid #111;
 }
@@ -1139,9 +1141,13 @@ textarea.field {
 
 .screen.has-footer {
   padding-bottom: 120px;
+  padding-bottom: calc(120px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(120px + env(safe-area-inset-bottom));
 }
 .screen.has-voters {
   padding-bottom: 172px;
+  padding-bottom: calc(172px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(172px + env(safe-area-inset-bottom));
 }
 .cta-bar .vote-actions {
   margin-top: 0;

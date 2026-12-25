@@ -1,0 +1,430 @@
+.corner-pet {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  bottom: calc(16px + constant(safe-area-inset-bottom));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  width: 84px;
+  height: 96px;
+  pointer-events: auto;
+  z-index: 14;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.corner-pet-bubble {
+  position: absolute;
+  right: 2px;
+  bottom: 94px;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 14px;
+  pointer-events: none;
+  animation: cpBubblePop 0.28s cubic-bezier(0.2, 1.35, 0.35, 1) both;
+}
+
+.pet-skin-winter-snow .corner-pet-bubble {
+  background: rgba(246, 251, 255, 0.96);
+  border: 1px solid rgba(186, 226, 255, 0.85);
+  box-shadow:
+    0 8px 20px rgba(3, 14, 30, 0.42),
+    0 0 12px rgba(176, 228, 255, 0.45);
+}
+
+.pet-skin-default .corner-pet-bubble {
+  background: #ffffff;
+  border: 2px solid #18212f;
+  box-shadow: 3px 3px 0 #18212f;
+}
+
+.corner-pet-bubble-text {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0e2744;
+}
+
+.pet-skin-default .corner-pet-bubble-text {
+  color: #18212f;
+}
+
+.corner-pet-bubble-tail {
+  position: absolute;
+  right: 26px;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+}
+
+.pet-skin-winter-snow .corner-pet-bubble-tail {
+  background: rgba(246, 251, 255, 0.96);
+  border-right: 1px solid rgba(186, 226, 255, 0.85);
+  border-bottom: 1px solid rgba(186, 226, 255, 0.85);
+}
+
+.pet-skin-default .corner-pet-bubble-tail {
+  bottom: -6px;
+  background: #ffffff;
+  border-right: 2px solid #18212f;
+  border-bottom: 2px solid #18212f;
+}
+
+.corner-zodiac-canvas {
+  width: 84px;
+  height: 96px;
+  display: block;
+}
+
+.corner-zodiac-fallback {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  border: 2px solid #18212f;
+  box-shadow: 3px 3px 0 #18212f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.corner-zodiac-fallback.is-jumping {
+  animation: cpTapJump 0.68s ease-in-out both;
+}
+
+.corner-zodiac-fallback-text {
+  font-size: 26px;
+  font-weight: 900;
+  color: #18212f;
+}
+
+/* Snowman */
+.snowman-tap-wrap {
+  position: relative;
+  width: 68px;
+  height: 82px;
+  margin: 0 auto 2px;
+  transform-origin: center bottom;
+}
+
+.snowman-tap-wrap.is-jumping {
+  animation: cpTapJump 0.68s ease-in-out both;
+}
+
+.snowman-shadow {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 2px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(14, 42, 78, 0.28);
+}
+
+.snowman-actor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  animation: cpSnowmanHop10s 10s ease-in-out -6.5s infinite;
+}
+
+.snowman-body {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 44px;
+  height: 40px;
+  margin-left: -22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #ffffff 0%, #eaf6ff 66%, #b9daf6 100%);
+  box-shadow:
+    inset -4px -5px 8px rgba(72, 128, 178, 0.26),
+    0 2px 6px rgba(12, 34, 62, 0.2);
+}
+
+.snowman-btn {
+  position: absolute;
+  left: 50%;
+  width: 4.5px;
+  height: 4.5px;
+  margin-left: -2.25px;
+  border-radius: 50%;
+  background: #1a2636;
+}
+
+.snowman-btn-1 {
+  top: 14px;
+}
+
+.snowman-btn-2 {
+  top: 25px;
+}
+
+.snowman-arm {
+  position: absolute;
+  top: 44px;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: #6b452c;
+}
+
+.snowman-arm-left {
+  left: 0;
+  transform-origin: right center;
+  transform: rotate(22deg);
+}
+
+.snowman-arm-right {
+  right: 0;
+  transform-origin: left center;
+  animation: cpSnowmanWave10s 10s ease-in-out -6.5s infinite;
+}
+
+.snowman-scarf {
+  position: absolute;
+  left: 50%;
+  bottom: 39px;
+  width: 30px;
+  height: 8px;
+  margin-left: -15px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b81f32 0%, #e13649 55%, #b81f32 100%);
+  z-index: 3;
+}
+
+.snowman-scarf-tail {
+  position: absolute;
+  right: 3px;
+  top: 5px;
+  width: 7px;
+  height: 15px;
+  border-radius: 2px 2px 4px 4px;
+  background: linear-gradient(180deg, #e13649 0%, #a81c2c 100%);
+  transform-origin: top center;
+  animation: cpSnowmanScarf10s 10s ease-in-out -6.5s infinite;
+}
+
+.snowman-head {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  width: 32px;
+  height: 30px;
+  margin-left: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #ffffff 0%, #eaf6ff 68%, #bcddf8 100%);
+  box-shadow: inset -3px -4px 6px rgba(72, 128, 178, 0.24);
+  z-index: 2;
+}
+
+.snowman-eye {
+  position: absolute;
+  top: 11px;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: #172334;
+}
+
+.snowman-eye-l {
+  left: 9px;
+}
+
+.snowman-eye-r {
+  right: 9px;
+}
+
+.snowman-cheek {
+  position: absolute;
+  top: 16px;
+  width: 5px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(244, 132, 148, 0.55);
+}
+
+.snowman-cheek-l {
+  left: 6px;
+}
+
+.snowman-cheek-r {
+  right: 6px;
+}
+
+.snowman-nose {
+  position: absolute;
+  left: 50%;
+  top: 15px;
+  width: 0;
+  height: 0;
+  margin-left: -1px;
+  border-top: 2.5px solid transparent;
+  border-bottom: 2.5px solid transparent;
+  border-left: 10px solid #f47c2b;
+}
+
+.snowman-santa-hat {
+  position: absolute;
+  left: 50%;
+  top: -17px;
+  width: 32px;
+  height: 26px;
+  margin-left: -16px;
+  transform-origin: center bottom;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  animation: cpSnowmanHat10s 10s ease-in-out -6.5s infinite;
+}
+
+.cp-hat-cone {
+  position: absolute;
+  left: 6px;
+  bottom: 5px;
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-bottom: 18px solid #d41c2f;
+}
+
+.cp-hat-tip {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  width: 14px;
+  height: 8px;
+  border-radius: 10px 10px 2px 10px;
+  background: linear-gradient(145deg, #f03e4d 0%, #c81628 58%, #990f1d 100%);
+  transform: rotate(-34deg);
+}
+
+.cp-hat-pom {
+  position: absolute;
+  top: 8px;
+  left: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #ffffff 0%, #e7f4ff 68%, #b9daf7 100%);
+  box-shadow:
+    0 1px 4px rgba(4, 16, 34, 0.35),
+    0 0 8px rgba(230, 246, 255, 0.72);
+}
+
+.cp-hat-brim {
+  position: absolute;
+  left: 3px;
+  bottom: 0;
+  width: 26px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #ebf6ff 66%, #bcdcf8 100%);
+  box-shadow:
+    0 2px 5px rgba(4, 16, 34, 0.34),
+    0 0 6px rgba(224, 244, 255, 0.55);
+}
+
+@keyframes cpSnowmanHop10s {
+  0%, 84%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  87% {
+    transform: translateY(-9px) rotate(-5deg);
+  }
+  90% {
+    transform: translateY(0) rotate(4deg);
+  }
+  93% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+  96% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes cpSnowmanWave10s {
+  0%, 84%, 100% {
+    transform: rotate(-18deg);
+  }
+  87% {
+    transform: rotate(-56deg);
+  }
+  90% {
+    transform: rotate(-22deg);
+  }
+  93% {
+    transform: rotate(-58deg);
+  }
+  96% {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes cpSnowmanScarf10s {
+  0%, 84%, 100% {
+    transform: rotate(-4deg);
+  }
+  87% {
+    transform: rotate(-24deg);
+  }
+  90% {
+    transform: rotate(10deg);
+  }
+  93% {
+    transform: rotate(-20deg);
+  }
+  96% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes cpSnowmanHat10s {
+  0%, 84%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  87% {
+    transform: translateY(-5px) rotate(-14deg);
+  }
+  90% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  93% {
+    transform: translateY(-3px) rotate(-11deg);
+  }
+  96% {
+    transform: translateY(0) rotate(-8deg);
+  }
+}
+
+@keyframes cpTapJump {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  22% {
+    transform: translateY(-13px) rotate(-8deg);
+  }
+  44% {
+    transform: translateY(0) rotate(6deg);
+  }
+  66% {
+    transform: translateY(-8px) rotate(-5deg);
+  }
+  84% {
+    transform: translateY(0) rotate(2deg);
+  }
+}
+
+@keyframes cpBubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

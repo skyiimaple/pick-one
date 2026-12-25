@@ -67,4 +67,32 @@ describe('page motion native adapter', () => {
     expect(listener).toHaveBeenCalledTimes(1)
     expect(native.offAccelerometerChange).toHaveBeenCalledWith(wrapped)
   })
+
+  it('treats already-started error as active without retrying other intervals', async () => {
+    native.startAccelerometer.mockClear()
+    native.startAccelerometer.mockRejectedValueOnce({
+      errMsg: 'startAccelerometer:fail already start',
+    })
+    const owner = createPageMotion()
+    await expect(owner.start()).resolves.toBeUndefined()
+    expect(native.startAccelerometer).toHaveBeenCalledTimes(1)
+    expect(native.startAccelerometer).toHaveBeenCalledWith({ interval: 'game' })
+    await owner.stop()
+  })
+
+  it('falls back from game to ui and normal intervals when start fails', async () => {
+    native.startAccelerometer.mockClear()
+    native.startAccelerometer
+      .mockRejectedValueOnce({ errMsg: 'startAccelerometer:fail unsupported interval' })
+      .mockRejectedValueOnce({ errMsg: 'startAccelerometer:fail unsupported interval' })
+      .mockResolvedValueOnce(undefined)
+    const owner = createPageMotion()
+    await expect(owner.start()).resolves.toBeUndefined()
+    expect(native.startAccelerometer.mock.calls).toEqual([
+      [{ interval: 'game' }],
+      [{ interval: 'ui' }],
+      [{ interval: 'normal' }],
+    ])
+    await owner.stop()
+  })
 })

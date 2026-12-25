@@ -14,7 +14,7 @@ import type {
 } from '../../shared/types'
 import DiceBoard from '../../components/DiceBoard.vue'
 import DecisionEgg from '../../components/DecisionEgg.vue'
-import { recordDecision, takeLaunchTab } from '../../lib/decision-stats'
+import { recordDecision } from '../../lib/decision-stats'
 import ToastStack from '../../components/ToastStack.vue'
 import VoteBoard from '../../components/VoteBoard.vue'
 import { ApiError, fetchDecide, fetchPlaces } from '../../lib/api.ts'
@@ -111,6 +111,7 @@ onMounted(() => {
   meals.value = parseMeals(storage.getItem(MEALS_KEY))
   taste.value = loadTaste(storage.getItem(TASTE_KEY))
   hydrated.value = true
+  startShake()
 })
 
 onUnmounted(() => {
@@ -150,17 +151,24 @@ function stopShake() {
   void pageMotion.stop().catch(() => {})
 }
 
-useDidShow(() => {
-  if (takeLaunchTab(storage) === 'verdict') void Taro.switchTab({ url: '/pages/verdict/index' })
+function startShake(silent = false) {
+  if (shakeActive) return
   const token = ++shakeGeneration
   detectShake = createShakeDetector()
   shakeActive = true
-  void listenWhenReady(pageMotion, onAcceleration, () => token === shakeGeneration).catch(() => {
+  void listenWhenReady(pageMotion, onAcceleration, () => token === shakeGeneration).catch((err) => {
     if (token === shakeGeneration) {
+      console.warn('[eat] startAccelerometer failed:', err)
       stopShake()
-      notify('err', '当前设备无法启用摇一摇，请点击底部按钮做决定。')
+      if (!silent) {
+        notify('err', '当前设备无法启用摇一摇，请点击底部按钮做决定。')
+      }
     }
   })
+}
+
+useDidShow(() => {
+  startShake()
 })
 useDidHide(() => {
   stopShake()
@@ -386,6 +394,7 @@ function prefersStill(): boolean {
 }
 
 async function onRoll() {
+  if (!shakeActive) startShake(true)
   if (busy.value || rollPending) return
   rollPending = true
   try {

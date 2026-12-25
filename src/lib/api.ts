@@ -7,6 +7,11 @@ import type {
   Restaurant,
   StatusResponse,
 } from '../shared/types'
+import { HOME_CONFIG_API_PATH, type HomeRemoteConfig } from './home-config'
+
+export function fetchHomeConfig(): Promise<HomeRemoteConfig> {
+  return request<HomeRemoteConfig>(HOME_CONFIG_API_PATH)
+}
 
 export function fetchStatus(): Promise<StatusResponse> {
   return request<StatusResponse>('/api/v1/eat-what/status')

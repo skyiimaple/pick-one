@@ -1,0 +1,825 @@
+.skills-page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.skills-page.skin-default {
+  background: #efeee9;
+  color: #111111;
+}
+
+.skills-page.skin-winter-snow {
+  background: linear-gradient(180deg, #071529 0%, #0d2342 42%, #13345c 76%, #18426f 100%);
+  color: #eef7ff;
+}
+
+.skills-content {
+  position: relative;
+  z-index: 6;
+  flex: 1;
+  min-height: 0;
+  width: min(440px, calc(100% - 24px));
+  margin: 0 auto;
+  padding: 12px 2px 20px;
+  padding-bottom: calc(20px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.skin-default .skills-content {
+  background: #f7f6f1;
+  border-left: 3px solid #111111;
+  border-right: 3px solid #111111;
+  border-top: 3px solid #111111;
+  margin-top: 12px;
+  padding: 12px 12px 20px;
+  box-shadow: 6px 0 0 #111111;
+}
+
+.skills-mast {
+  padding: 6px 10px 12px;
+  text-align: center;
+}
+
+.skin-default .skills-mast {
+  border-bottom: 3px double #111111;
+  padding-bottom: 14px;
+}
+
+.skin-winter-snow .skills-mast {
+  border-bottom: 1px solid rgba(196, 232, 255, 0.2);
+}
+
+.default-title-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.default-title-char {
+  display: block;
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #111111;
+}
+
+.skills-inner {
+  flex: 1;
+  min-height: 0;
+  padding: 18px 4px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 20px;
+  padding-top: 8px;
+}
+
+/* Base card */
+.skill-tile {
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 152px;
+  padding: 17px 13px 14px;
+  text-align: left;
+  box-sizing: border-box;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+/* Default skin cards */
+.skin-default .skill-tile {
+  border-radius: 0;
+  border: 2px solid #111111;
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+.skin-default .skill-tile.is-pressed {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.skin-default .skill-code {
+  color: #666666;
+}
+
+.skin-default .skill-tag {
+  border: 1.5px solid #111111;
+  border-radius: 0;
+  background: #9d0b12;
+  color: #fff6e0;
+}
+
+.skin-default .skill-emblem {
+  border-radius: 0;
+  border: 2px solid #111111;
+  box-shadow: none;
+}
+
+.skin-default .accent-aurora .skill-emblem {
+  background: #0a1a32;
+}
+
+.skin-default .accent-amber .skill-emblem {
+  background: #f5a257;
+}
+
+.skin-default .accent-blue .skill-emblem {
+  background: #eac15f;
+}
+
+.skin-default .skill-title {
+  color: #111111;
+}
+
+.skin-default .skill-subtitle {
+  color: #5c5c5c;
+}
+
+.skin-default .skills-note {
+  border-radius: 0;
+  border: 1.5px dashed #111111;
+  background: #fffdf8;
+}
+
+.skin-default .skills-note-kicker {
+  color: #666666;
+}
+
+/* Winter snow skin cards */
+.skin-winter-snow .skill-tile {
+  border-radius: 18px;
+  border: 1.5px solid rgba(196, 232, 255, 0.34);
+  border-top-color: rgba(255, 255, 255, 0.64);
+  background: linear-gradient(155deg, rgba(212, 238, 255, 0.17) 0%, rgba(16, 42, 76, 0.72) 55%, rgba(9, 25, 48, 0.84) 100%);
+  box-shadow:
+    0 12px 28px rgba(2, 10, 24, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.skin-winter-snow .skill-tile.is-pressed {
+  transform: scale(0.975);
+  border-color: rgba(235, 248, 255, 0.72);
+}
+
+.skill-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.skill-code {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(206, 232, 255, 0.72);
+}
+
+.skill-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 198, 208, 0.56);
+  background: rgba(176, 22, 42, 0.86);
+  color: #fff6e8;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.skill-emblem {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(212, 238, 255, 0.36);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  position: relative;
+  box-shadow: 0 6px 14px rgba(3, 12, 26, 0.38);
+}
+
+.accent-aurora .skill-emblem {
+  background: linear-gradient(145deg, #0b2444 0%, #0d3a4b 100%);
+  border-color: rgba(46, 242, 184, 0.48);
+}
+
+.accent-amber .skill-emblem {
+  background: linear-gradient(145deg, #f6b06b 0%, #de863c 100%);
+  border-color: rgba(255, 228, 184, 0.58);
+}
+
+.accent-blue .skill-emblem {
+  background: linear-gradient(145deg, #f1cf76 0%, #cfa142 100%);
+  border-color: rgba(255, 242, 202, 0.58);
+}
+
+.skill-tile.accent-redgreen {
+  border-color: rgba(57, 255, 20, 0.62);
+  border-top-color: rgba(255, 230, 0, 0.85);
+  background: linear-gradient(155deg, rgba(255, 0, 44, 0.34) 0%, rgba(16, 78, 28, 0.78) 58%, rgba(44, 6, 14, 0.9) 100%);
+  box-shadow:
+    0 12px 28px rgba(10, 2, 6, 0.5),
+    0 0 18px rgba(57, 255, 20, 0.24),
+    inset 0 1px 0 rgba(255, 230, 0, 0.32);
+}
+
+.skill-tile.accent-redgreen .skill-tag {
+  border-color: #39ff14;
+  background: #e10620;
+  color: #ffe600;
+}
+
+.skin-default .skill-tile.accent-redgreen {
+  background: linear-gradient(155deg, #ffeaec 0%, #e4ffea 100%);
+  border-color: #c8102e;
+  box-shadow: 4px 4px 0 #00a82d;
+}
+
+.skin-default .skill-tile.accent-redgreen .skill-title {
+  color: #9e0019;
+}
+
+.skill-tile.is-egg-reveal {
+  animation: eggCardPop 0.52s cubic-bezier(0.2, 1.45, 0.35, 1) both;
+}
+
+.accent-redgreen .skill-emblem {
+  background: linear-gradient(145deg, #e10620 0%, #990016 100%);
+  border-color: #39ff14;
+  box-shadow: 0 0 14px rgba(57, 255, 20, 0.45);
+}
+
+/* Emblems */
+.emblem-christmas .xmas-star {
+  position: absolute;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  background: #ffd97d;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(255, 217, 125, 0.9);
+}
+
+.emblem-christmas .xmas-top {
+  position: absolute;
+  top: 14px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 11px solid #2ef2b8;
+}
+
+.emblem-christmas .xmas-mid {
+  position: absolute;
+  top: 22px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 14px solid #67e8f9;
+}
+
+.emblem-christmas .xmas-trunk {
+  position: absolute;
+  bottom: 7px;
+  width: 6px;
+  height: 6px;
+  background: #ffd97d;
+}
+
+.emblem-redgreen .rg-star {
+  position: absolute;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  background: #ffe600;
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(255, 230, 0, 0.95);
+}
+
+.emblem-redgreen .rg-top {
+  position: absolute;
+  top: 14px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 11px solid #39ff14;
+}
+
+.emblem-redgreen .rg-mid {
+  position: absolute;
+  top: 22px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 14px solid #00e639;
+}
+
+.emblem-redgreen .rg-trunk {
+  position: absolute;
+  bottom: 7px;
+  width: 6px;
+  height: 6px;
+  background: #ffe600;
+}
+
+.emblem-eat .eat-steam {
+  width: 2px;
+  height: 7px;
+  background: #172336;
+  margin-bottom: 4px;
+  box-shadow:
+    -7px 1px 0 #172336,
+    7px 1px 0 #172336;
+}
+
+.emblem-eat .eat-bowl {
+  width: 26px;
+  height: 13px;
+  border: 2px solid #172336;
+  border-radius: 0 0 13px 13px;
+  background: #f4f9ff;
+}
+
+.emblem-eat .eat-base {
+  width: 12px;
+  height: 2px;
+  background: #172336;
+  margin-top: 2px;
+}
+
+.emblem-verdict .coin-disc {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #172336;
+  border-radius: 50%;
+  background: #f4f9ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 2px #eac15f;
+}
+
+.emblem-verdict .coin-mark {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #172336;
+  line-height: 1;
+}
+
+.skill-title {
+  display: block;
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', Palatino, serif;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: #f4faff;
+}
+
+.skill-subtitle {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: rgba(202, 228, 250, 0.78);
+  line-height: 1.4;
+}
+
+.skills-note {
+  position: relative;
+  overflow: visible;
+  margin-top: 18px;
+  padding: 13px 12px 11px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(196, 232, 255, 0.34);
+  background: rgba(180, 220, 255, 0.08);
+  text-align: center;
+}
+
+.skills-note-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: rgba(212, 236, 255, 0.78);
+}
+
+/* Snow atmosphere (winter-snow skin only) */
+.snow-aurora {
+  position: fixed;
+  top: -12%;
+  left: -20%;
+  right: -20%;
+  height: 52vh;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 68% 54% at 24% 38%, rgba(46, 242, 184, 0.22), transparent 72%),
+    radial-gradient(ellipse 60% 48% at 78% 28%, rgba(110, 148, 255, 0.22), transparent 70%),
+    radial-gradient(ellipse 80% 40% at 50% 62%, rgba(92, 206, 255, 0.14), transparent 72%);
+  animation: auroraDrift 14s ease-in-out infinite alternate;
+}
+
+.snow-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 12%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 28% 22%, rgba(190, 232, 255, 0.7), transparent 60%),
+    radial-gradient(1.8px 1.8px at 66% 10%, rgba(255, 250, 232, 0.82), transparent 60%),
+    radial-gradient(1.2px 1.2px at 84% 18%, rgba(208, 240, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 48% 8%, rgba(255, 255, 255, 0.65), transparent 60%),
+    radial-gradient(1.4px 1.4px at 90% 34%, rgba(215, 240, 255, 0.65), transparent 60%),
+    radial-gradient(1.2px 1.2px at 8% 36%, rgba(205, 235, 255, 0.6), transparent 60%);
+}
+
+.snowfall-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowfall-back {
+  z-index: 2;
+}
+
+.snowfall-front {
+  z-index: 12;
+}
+
+.snowflake {
+  position: absolute;
+  top: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, rgba(226, 244, 255, 0.92) 60%, rgba(182, 224, 255, 0) 100%);
+  box-shadow: 0 0 6px rgba(210, 238, 255, 0.5);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.snowflake.is-front {
+  box-shadow: 0 0 10px rgba(235, 248, 255, 0.78);
+}
+
+.snowflake.drift-a {
+  animation-name: snowFallA;
+}
+
+.snowflake.drift-b {
+  animation-name: snowFallB;
+}
+
+.snowflake.drift-c {
+  animation-name: snowFallC;
+}
+
+.snow-title-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 16px;
+}
+
+.snow-char {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  padding: 0 1px;
+}
+
+.snow-char-glyph {
+  display: block;
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #f2f9ff;
+  text-shadow:
+    0 0 16px rgba(135, 214, 255, 0.55),
+    0 3px 10px rgba(3, 14, 30, 0.72);
+}
+
+.title-santa-hat {
+  position: absolute;
+  top: -15px;
+  left: -9px;
+  width: 32px;
+  height: 26px;
+  transform: rotate(-16deg);
+  transform-origin: center bottom;
+  pointer-events: none;
+  z-index: 5;
+  animation: santaHatBob 4.8s ease-in-out infinite;
+}
+
+.card-santa-hat {
+  position: absolute;
+  top: -14px;
+  left: -8px;
+  width: 32px;
+  height: 26px;
+  transform: rotate(-20deg);
+  transform-origin: center bottom;
+  pointer-events: none;
+  z-index: 6;
+  animation: cardSantaHatBob 5.2s ease-in-out infinite;
+}
+
+.santa-hat-cone {
+  position: absolute;
+  left: 6px;
+  bottom: 5px;
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-bottom: 18px solid #d41c2f;
+}
+
+.santa-hat-tip {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  width: 14px;
+  height: 8px;
+  border-radius: 10px 10px 2px 10px;
+  background: linear-gradient(145deg, #f03e4d 0%, #c81628 58%, #990f1d 100%);
+  transform: rotate(-34deg);
+}
+
+.santa-hat-pom {
+  position: absolute;
+  top: 8px;
+  left: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #ffffff 0%, #e7f4ff 68%, #b9daf7 100%);
+  box-shadow:
+    0 1px 4px rgba(4, 16, 34, 0.35),
+    0 0 8px rgba(230, 246, 255, 0.72);
+}
+
+.santa-hat-brim {
+  position: absolute;
+  left: 3px;
+  bottom: 0;
+  width: 26px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #ebf6ff 66%, #bcdcf8 100%);
+  box-shadow:
+    0 2px 5px rgba(4, 16, 34, 0.34),
+    0 0 6px rgba(224, 244, 255, 0.55);
+}
+
+.char-snow-cap {
+  position: absolute;
+  border-radius: 999px 999px 5px 5px;
+  background: linear-gradient(180deg, #ffffff 0%, #e4f4ff 65%, #b4daf8 100%);
+  box-shadow:
+    0 1px 4px rgba(10, 34, 68, 0.35),
+    0 0 6px rgba(216, 242, 255, 0.62);
+  pointer-events: none;
+  transform-origin: bottom center;
+  animation: letterSnowPile 8.5s ease-out both;
+}
+
+.card-snowdrift {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -10px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 4;
+  transform-origin: bottom center;
+}
+
+.card-snowdrift.drift-heavy {
+  animation: cardSnowHeavy 9.5s ease-out both;
+}
+
+.card-snowdrift.drift-medium {
+  animation: cardSnowMedium 10.5s ease-out both;
+}
+
+.card-snowdrift.drift-sparse {
+  animation: cardSnowSparse 11s ease-out both;
+}
+
+.card-snowdrift.drift-wisp {
+  left: 26px;
+  right: 26px;
+  top: -6px;
+  height: 10px;
+  animation: cardSnowWisp 12s ease-out both;
+}
+
+.snow-mound {
+  position: absolute;
+  bottom: 5px;
+  background: linear-gradient(180deg, #ffffff 0%, #ebf7ff 62%, #b9ddf9 100%);
+  box-shadow:
+    0 2px 6px rgba(6, 22, 46, 0.28),
+    0 0 8px rgba(220, 242, 255, 0.45);
+}
+
+.snow-icicle {
+  position: absolute;
+  top: 11px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, rgba(235, 249, 255, 0.92) 0%, rgba(162, 218, 255, 0.2) 100%);
+}
+
+.snow-ground {
+  position: fixed;
+  left: -10vw;
+  right: -10vw;
+  bottom: -20px;
+  height: 64px;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, rgba(242, 250, 255, 0.94) 0%, rgba(198, 229, 250, 0.88) 45%, rgba(132, 182, 224, 0.78) 100%);
+  box-shadow: 0 -10px 30px rgba(176, 224, 255, 0.3);
+}
+
+@keyframes snowFallA {
+  0% {
+    transform: translate3d(0, -2vh, 0);
+  }
+  50% {
+    transform: translate3d(18px, 52vh, 0);
+  }
+  100% {
+    transform: translate3d(-12px, 108vh, 0);
+  }
+}
+
+@keyframes snowFallB {
+  0% {
+    transform: translate3d(0, -2vh, 0);
+  }
+  50% {
+    transform: translate3d(-22px, 54vh, 0);
+  }
+  100% {
+    transform: translate3d(14px, 108vh, 0);
+  }
+}
+
+@keyframes snowFallC {
+  0% {
+    transform: translate3d(0, -2vh, 0);
+  }
+  50% {
+    transform: translate3d(12px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(26px, 108vh, 0);
+  }
+}
+
+@keyframes letterSnowPile {
+  0% {
+    transform: scaleY(0.32);
+    opacity: 0.55;
+  }
+  45% {
+    transform: scaleY(0.75);
+    opacity: 0.88;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0.98;
+  }
+}
+
+@keyframes cardSnowHeavy {
+  0% {
+    transform: scaleY(0.45);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scaleY(0.85);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cardSnowMedium {
+  0% {
+    transform: scaleY(0.32);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(0.76);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(0.95);
+    opacity: 0.98;
+  }
+}
+
+@keyframes cardSnowSparse {
+  0% {
+    transform: scaleY(0.28);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scaleY(0.88);
+    opacity: 0.92;
+  }
+}
+
+@keyframes cardSnowWisp {
+  0% {
+    transform: scaleY(0.25);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scaleY(0.82);
+    opacity: 0.85;
+  }
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+    opacity: 0.86;
+  }
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes santaHatBob {
+  0%, 100% {
+    transform: rotate(-16deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-12deg) translateY(-1.5px);
+  }
+}
+
+@keyframes cardSantaHatBob {
+  0%, 100% {
+    transform: rotate(-20deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-16deg) translateY(-1.5px);
+  }
+}
+
+@keyframes eggCardPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) rotate(-4deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
