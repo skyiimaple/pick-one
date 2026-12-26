@@ -14,7 +14,7 @@ pnpm typecheck
 pnpm build:weapp:release
 ```
 
-微信开发者工具导入本仓库根目录，编译目录仍为 `dist/`，AppID 没有改变。域名校验保持开启；真实接口使用 https://api.vorkweb.cn。通用类型与纯函数内联在 `src/shared/`，请求走 `@telosia/vork-sdk`。
+微信开发者工具导入本仓库根目录，编译目录仍为 `dist/`，AppID 没有改变。域名校验保持开启；真实接口使用 https://api.vorkweb.cn。通用类型与纯函数内联在 `src/shared/`，请求走本地 `src/lib/api.ts`。
 
 ## Verdict
 

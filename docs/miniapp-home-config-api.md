@@ -1,4 +1,4 @@
-# 小程序远程皮肤与彩蛋配置接口规范（praxis-api & admin 对接）
+# 小程序远程皮肤与彩蛋配置接口规范（vork-server & admin 对接）
 
 为方便后续接入多个小程序，统一增加 `miniapp` 命名空间：
 
@@ -10,10 +10,10 @@
   - `PUT /api/v1/admin/miniapp/:appKey/config`（保存配置，请求体与公开 `data` 结构一致）
   - `POST /api/v1/admin/miniapp/:appKey/config/reset`（恢复为内置默认配置）
 
-### 数据库迁移（praxis-api）
+### 数据库迁移（@vork-stack/api）
 
 ```bash
-DATABASE_URL=... CONFIRM_MINIAPP_CONFIG_MIGRATION=yes pnpm --filter praxis-api exec tsx src/database/miniapp-config-migrate.ts
+DATABASE_URL=... CONFIRM_MINIAPP_CONFIG_MIGRATION=yes pnpm --filter @vork-stack/api exec tsx src/database/miniapp-config-migrate.ts
 ```
 
 返回结构沿用现有统一信封格式：
