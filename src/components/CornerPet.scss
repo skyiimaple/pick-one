@@ -38,6 +38,14 @@
   box-shadow: 3px 3px 0 #18212f;
 }
 
+.pet-skin-new-year .corner-pet-bubble {
+  background: rgba(255, 248, 232, 0.97);
+  border: 1.5px solid #e6bf72;
+  box-shadow:
+    0 8px 22px rgba(10, 2, 5, 0.52),
+    0 0 14px rgba(246, 200, 108, 0.36);
+}
+
 .corner-pet-bubble-text {
   display: block;
   font-size: 12px;
@@ -48,6 +56,10 @@
 
 .pet-skin-default .corner-pet-bubble-text {
   color: #18212f;
+}
+
+.pet-skin-new-year .corner-pet-bubble-text {
+  color: #5b111e;
 }
 
 .corner-pet-bubble-tail {
@@ -70,6 +82,13 @@
   background: #ffffff;
   border-right: 2px solid #18212f;
   border-bottom: 2px solid #18212f;
+}
+
+.pet-skin-new-year .corner-pet-bubble-tail {
+  bottom: -6px;
+  background: rgba(255, 248, 232, 0.97);
+  border-right: 1.5px solid #e6bf72;
+  border-bottom: 1.5px solid #e6bf72;
 }
 
 .corner-zodiac-canvas {
@@ -426,5 +445,209 @@
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+/* Lantern (new-year skin) */
+.lantern-tap-wrap {
+  position: relative;
+  width: 66px;
+  height: 90px;
+  margin: 0 auto 2px;
+  transform-origin: center top;
+}
+
+.lantern-tap-wrap.is-jumping {
+  animation: cpLanternBoost 0.72s ease-out both;
+}
+
+.lantern-shadow {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 2px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(246, 194, 96, 0.24);
+  box-shadow: 0 0 14px rgba(246, 184, 88, 0.35);
+}
+
+.lantern-actor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 4px;
+  animation: cpLanternSway 3.8s ease-in-out infinite;
+}
+
+.lantern-halo {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  width: 68px;
+  height: 58px;
+  margin-left: -34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 96, 0.44) 0%, rgba(224, 58, 66, 0.16) 46%, transparent 74%);
+  animation: cpLanternPulse 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.lantern-cord {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2.5px;
+  height: 18px;
+  margin-left: -1.25px;
+  background: linear-gradient(180deg, #f6d38b 0%, #c8913a 100%);
+}
+
+.lantern-cap {
+  position: absolute;
+  left: 50%;
+  width: 24px;
+  height: 6px;
+  margin-left: -12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #b87e28 0%, #ffe29f 50%, #b87e28 100%);
+  box-shadow: 0 1px 4px rgba(10, 2, 5, 0.45);
+  z-index: 3;
+}
+
+.lantern-cap-top {
+  top: 17px;
+}
+
+.lantern-cap-bottom {
+  top: 63px;
+  width: 20px;
+  margin-left: -10px;
+}
+
+.lantern-body {
+  position: absolute;
+  left: 50%;
+  top: 21px;
+  width: 48px;
+  height: 44px;
+  margin-left: -24px;
+  border-radius: 46%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 44%, #ffe59e 0%, #f1783c 42%, #c11d2f 78%, #7d0c1c 100%);
+  border: 1.5px solid rgba(255, 224, 152, 0.72);
+  box-shadow:
+    0 6px 18px rgba(20, 4, 8, 0.55),
+    0 0 18px rgba(255, 178, 76, 0.48);
+  z-index: 2;
+}
+
+.lantern-core-glow {
+  position: absolute;
+  width: 26px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 212, 0.65) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.lantern-rib {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(118, 12, 24, 0.34);
+  pointer-events: none;
+}
+
+.lantern-rib.rib-left {
+  left: 4px;
+}
+
+.lantern-rib.rib-right {
+  right: 4px;
+}
+
+.lantern-mark {
+  position: relative;
+  z-index: 2;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 900;
+  color: #5d0a16;
+  text-shadow: 0 1px 0 rgba(255, 242, 198, 0.75);
+  line-height: 1;
+}
+
+.lantern-tassel-knot {
+  position: absolute;
+  left: 50%;
+  top: 69px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #f6d38b;
+  z-index: 3;
+}
+
+.lantern-tassel {
+  position: absolute;
+  left: 50%;
+  top: 73px;
+  width: 5px;
+  height: 16px;
+  margin-left: -2.5px;
+  border-radius: 1px 1px 4px 4px;
+  background: linear-gradient(180deg, #ffdf8c 0%, #d42638 35%, #9c1122 100%);
+  transform-origin: top center;
+  animation: cpTasselSway 3.8s ease-in-out -0.25s infinite;
+}
+
+@keyframes cpLanternSway {
+  0%, 100% {
+    transform: rotate(-5.5deg);
+  }
+  50% {
+    transform: rotate(5.5deg);
+  }
+}
+
+@keyframes cpTasselSway {
+  0%, 100% {
+    transform: rotate(7deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes cpLanternPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes cpLanternBoost {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.08) translateY(-5px) rotate(-9deg);
+  }
+  55% {
+    transform: scale(1.04) translateY(-2px) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
   }
 }

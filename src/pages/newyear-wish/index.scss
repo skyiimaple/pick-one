@@ -1,0 +1,572 @@
+.wish-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #16070d 0%, #2a0d17 48%, #18070d 100%);
+  color: #fff4df;
+}
+
+.wish-glow {
+  position: fixed;
+  top: -10%;
+  left: -16%;
+  right: -16%;
+  height: 45vh;
+  pointer-events: none;
+  background: radial-gradient(ellipse 65% 55% at 50% 30%, rgba(246, 200, 108, 0.16), transparent 72%);
+}
+
+.wish-inner {
+  position: relative;
+  z-index: 2;
+  padding: 18px 18px 40px;
+  padding-bottom: calc(40px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  max-width: 440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.wish-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.wish-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: rgba(246, 211, 139, 0.78);
+}
+
+.wish-title {
+  display: block;
+  margin-top: 6px;
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffe8b8;
+}
+
+.wish-sub {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: rgba(240, 214, 178, 0.72);
+}
+
+.wish-save-btn::after {
+  border: none;
+}
+
+/* Unopened Envelope */
+.wish-envelope {
+  position: relative;
+  height: 240px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(246, 211, 139, 0.45);
+  background: linear-gradient(155deg, rgba(112, 26, 40, 0.88) 0%, rgba(44, 12, 22, 0.94) 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.wish-envelope.is-drawing {
+  animation: wishCardShake 0.46s ease-in-out infinite;
+  border-color: #ffe39e;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.56),
+    0 0 28px rgba(246, 200, 108, 0.35);
+}
+
+.wish-env-glow {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 220, 138, 0.42) 0%, transparent 72%);
+  pointer-events: none;
+  animation: wishEnvPulse 0.65s ease-in-out infinite alternate;
+}
+
+.wish-env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 96px;
+  border-bottom: 1.5px solid rgba(246, 211, 139, 0.28);
+  background: linear-gradient(180deg, rgba(154, 34, 52, 0.72) 0%, rgba(84, 18, 30, 0.25) 100%);
+}
+
+.wish-env-label {
+  position: relative;
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #f6d99a;
+}
+
+.wish-env-label.is-rolling {
+  font-size: 56px;
+  letter-spacing: 0;
+  color: #fff2cc;
+  text-shadow: 0 0 22px rgba(246, 200, 108, 0.72);
+}
+
+/* Revealed Slip Card */
+.wish-card {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 18px 20px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(246, 211, 139, 0.65);
+  background: linear-gradient(165deg, rgba(58, 16, 28, 0.95) 0%, rgba(28, 8, 15, 0.96) 100%);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 232, 184, 0.28);
+  text-align: center;
+}
+
+.wish-card.is-drawing {
+  animation: wishCardShake 0.42s ease-in-out infinite;
+  border-color: rgba(255, 224, 152, 0.85);
+}
+
+.wish-card.is-shake-draw {
+  animation: wishCardShake 0.28s ease-in-out infinite;
+}
+
+.wish-card.is-revealed {
+  animation: wishCardReveal 0.62s cubic-bezier(0.2, 1.35, 0.32, 1) both;
+}
+
+.wish-card-sheen {
+  position: absolute;
+  top: -20%;
+  left: -70%;
+  width: 48%;
+  height: 140%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 235, 184, 0) 0%,
+    rgba(255, 235, 184, 0.24) 50%,
+    rgba(255, 235, 184, 0) 100%
+  );
+  transform: skewX(-22deg);
+}
+
+.wish-card.is-revealed .wish-card-sheen {
+  animation: wishSheenSweep 0.78s ease-out 0.08s both;
+}
+
+.wish-card.tone-jade {
+  border-color: rgba(114, 210, 190, 0.6);
+  background: linear-gradient(165deg, rgba(16, 56, 52, 0.94) 0%, rgba(12, 26, 28, 0.96) 100%);
+}
+
+.wish-card.tone-crimson {
+  border-color: rgba(246, 170, 139, 0.65);
+  background: linear-gradient(165deg, rgba(92, 18, 30, 0.94) 0%, rgba(34, 8, 14, 0.96) 100%);
+}
+
+.wish-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.wish-card-code {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(246, 211, 139, 0.8);
+}
+
+.wish-color-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 230, 182, 0.32);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.wish-color-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.wish-color-name {
+  font-size: 10px;
+  color: #fff2d6;
+}
+
+.wish-disc-stage {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wish-disc-halo {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 224, 152, 0.85);
+  box-shadow: 0 0 22px rgba(246, 200, 108, 0.45);
+  pointer-events: none;
+  animation: wishDiscHaloSpin 0.85s linear infinite;
+}
+
+.wish-spark-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.wish-spark {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe9a8;
+  box-shadow: 0 0 10px rgba(255, 214, 118, 0.95);
+  animation: wishSparkOut 0.72s ease-out both;
+}
+
+.wish-spark.spark-1 { --angle: 0deg; }
+.wish-spark.spark-2 { --angle: 45deg; }
+.wish-spark.spark-3 { --angle: 90deg; }
+.wish-spark.spark-4 { --angle: 135deg; }
+.wish-spark.spark-5 { --angle: 180deg; }
+.wish-spark.spark-6 { --angle: 225deg; }
+.wish-spark.spark-7 { --angle: 270deg; }
+.wish-spark.spark-8 { --angle: 315deg; }
+
+.wish-keyword-disc {
+  position: relative;
+  z-index: 2;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid #f6d38b;
+  background: radial-gradient(circle at 35% 30%, #be2838 0%, #6f0f1e 76%);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.42),
+    0 0 22px rgba(246, 200, 108, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wish-card.is-revealed .wish-keyword-disc {
+  animation: wishDiscStamp 0.56s cubic-bezier(0.2, 1.5, 0.35, 1) both;
+}
+
+.wish-keyword {
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff1cc;
+}
+
+.wish-pinyin {
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: rgba(246, 211, 139, 0.78);
+  transition: opacity 0.2s ease;
+}
+
+.wish-card-title {
+  display: block;
+  margin-top: 8px;
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff6e4;
+  transition: opacity 0.2s ease;
+}
+
+.wish-card-motto {
+  display: block;
+  margin-top: 10px;
+  min-height: 44px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(240, 218, 184, 0.88);
+  transition: opacity 0.2s ease;
+}
+
+.wish-action-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  height: 88px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 14px;
+  border: 1px solid rgba(246, 211, 139, 0.28);
+  background: rgba(246, 211, 139, 0.08);
+  text-align: left;
+  transition: opacity 0.2s ease;
+}
+
+.is-dimmed {
+  opacity: 0.22;
+}
+
+.wish-action-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f6d38b;
+}
+
+.wish-action-text {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #fff4df;
+}
+
+/* Hold-to-unseal Wax Seal */
+.wish-seal-area {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wish-seal-btn {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #e03f4f 0%, #991322 68%, #630813 100%);
+  border: 2px solid #f6d38b;
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(214, 48, 68, 0.35),
+    inset 0 0 0 4px rgba(246, 211, 139, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease;
+}
+
+.wish-seal-btn.is-holding {
+  transform: scale(0.92);
+}
+
+.wish-seal-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+}
+
+.wish-seal-btn.is-holding .wish-seal-ring {
+  border-color: #ffe39e;
+  animation: sealCharge 0.56s linear forwards;
+}
+
+.wish-seal-btn.is-drawing {
+  transform: scale(0.95);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(255, 212, 118, 0.65),
+    inset 0 0 0 4px rgba(246, 211, 139, 0.42);
+}
+
+.wish-seal-ripple {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 224, 152, 0.85);
+  pointer-events: none;
+  animation: wishSealRipple 0.72s ease-out infinite;
+}
+
+.wish-seal-text {
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffefc8;
+  letter-spacing: 0.08em;
+}
+
+.wish-seal-hint {
+  margin-top: 10px;
+  font-size: 11px;
+  color: rgba(240, 214, 178, 0.68);
+}
+
+.wish-footer-actions {
+  margin-top: 18px;
+}
+
+.wish-save-btn {
+  margin: 0;
+  width: 100%;
+  height: 44px;
+  line-height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f6d38b 0%, #c9923e 100%);
+  color: #2b0b14;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.wish-render-canvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 380px;
+  opacity: 0.001;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes wishCardShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(-4px, -2px, 0) rotate(-1.6deg);
+  }
+  40% {
+    transform: translate3d(5px, -1px, 0) rotate(1.8deg);
+  }
+  60% {
+    transform: translate3d(-3px, 2px, 0) rotate(-1.2deg);
+  }
+  80% {
+    transform: translate3d(3px, 1px, 0) rotate(1.1deg);
+  }
+}
+
+@keyframes wishCardReveal {
+  0% {
+    opacity: 0.78;
+    transform: perspective(900px) rotateY(-18deg) translateY(8px) scale(0.94);
+  }
+  55% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(4deg) translateY(-2px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes wishDiscHaloSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes wishDiscStamp {
+  0% {
+    transform: scale(1.32);
+  }
+  60% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wishSheenSweep {
+  0% {
+    left: -70%;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    left: 135%;
+    opacity: 0;
+  }
+}
+
+@keyframes wishSparkOut {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateX(26px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(74px) scale(0.25);
+  }
+}
+
+@keyframes wishEnvPulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes wishSealRipple {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+@keyframes sealCharge {
+  0% {
+    transform: scale(1.18);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(0.96);
+    opacity: 1;
+  }
+}

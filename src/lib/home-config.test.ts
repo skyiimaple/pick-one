@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import {
   DEFAULT_HOME_CONFIG,
+  DEFAULT_NEWYEAR_EGG,
   HOME_CONFIG_CACHE_KEY,
   isDateInSchedule,
   isEasterEggUnlocked,
   loadCachedHomeConfig,
+  loadDevSkinOverride,
   resolveActiveSkin,
+  resolveSkinWithLocalOverride,
   sanitizeHomeConfig,
   saveCachedHomeConfig,
+  saveDevSkinOverride,
   unlockEasterEgg,
 } from './home-config'
 import { RED_GREEN_EGG_KEY } from './redgreen-tree'
@@ -19,16 +23,23 @@ function memoryStorage() {
     setItem: (key: string, value: string) => {
       map.set(key, value)
     },
+    removeItem: (key: string) => {
+      map.delete(key)
+    },
   }
 }
 
 describe('home-config', () => {
-  it('activates winter-snow skin annually from Dec 12 through Dec 27', () => {
+  it('activates winter-snow Dec 12-27 and new-year Dec 28-Jan 5 annually', () => {
     expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-11').skinId).toBe('default')
     expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-12').skinId).toBe('winter-snow')
     expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-25').skinId).toBe('winter-snow')
     expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-27').skinId).toBe('winter-snow')
-    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-28').skinId).toBe('default')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-28').skinId).toBe('new-year')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-31').skinId).toBe('new-year')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2027-01-01').skinId).toBe('new-year')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2027-01-05').skinId).toBe('new-year')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2027-01-06').skinId).toBe('default')
   })
 
   it('supports cross-year annual windows and fixed date ranges', () => {
@@ -120,7 +131,7 @@ describe('home-config', () => {
     expect(store2.getItem(RED_GREEN_EGG_KEY)).toBe('1')
   })
 
-  it('locks limited-time winter-snow pet to snowman even if remote sends zodiac', () => {
+  it('locks limited-time winter-snow pet to snowman and new-year pet to lantern', () => {
     const cfg = sanitizeHomeConfig({
       defaultSkin: 'default',
       forceSkin: null,
@@ -132,13 +143,59 @@ describe('home-config', () => {
           petYearOverride: 2024,
           cards: ['christmas', 'eat', 'verdict'],
         },
+        {
+          id: 'new-year',
+          pet: 'zodiac',
+          petYearOverride: 2025,
+          cards: ['countdown', 'newyear-wish', 'newyear-bingo'],
+        },
       ],
     })
     const winter = cfg.skins.find((s) => s.id === 'winter-snow')!
     expect(winter.pet).toBe('snowman')
     expect(winter.petYearOverride).toBeNull()
+    const newYear = cfg.skins.find((s) => s.id === 'new-year')!
+    expect(newYear.pet).toBe('lantern')
+    expect(newYear.petYearOverride).toBeNull()
     const def = cfg.skins.find((s) => s.id === 'default')!
     expect(def.pet).toBe('zodiac')
     expect(def.petYearOverride).toBe(2024)
+  })
+
+  it('persists new-year time-capsule Easter egg unlock state', () => {
+    const store = memoryStorage()
+    const egg = DEFAULT_HOME_CONFIG.skins.find((s) => s.id === 'new-year')!.easterEgg!
+    expect(egg.unlockCard).toBe('time-capsule')
+    expect(isEasterEggUnlocked(store, egg)).toBe(false)
+    unlockEasterEgg(store, egg)
+    expect(isEasterEggUnlocked(store, egg)).toBe(true)
+  })
+
+  it('supports local dev skin override persistence and resolution', () => {
+    const store = memoryStorage()
+    expect(loadDevSkinOverride(store)).toBeNull()
+
+    saveDevSkinOverride(store, 'new-year')
+    expect(loadDevSkinOverride(store)).toBe('new-year')
+    expect(resolveSkinWithLocalOverride(DEFAULT_HOME_CONFIG, '2026-06-15', 'new-year').skinId).toBe(
+      'new-year',
+    )
+
+    saveDevSkinOverride(store, 'winter-snow')
+    expect(loadDevSkinOverride(store)).toBe('winter-snow')
+    expect(
+      resolveSkinWithLocalOverride(DEFAULT_HOME_CONFIG, '2026-06-15', 'winter-snow').skinId,
+    ).toBe('winter-snow')
+
+    saveDevSkinOverride(store, null)
+    expect(loadDevSkinOverride(store)).toBeNull()
+    expect(resolveSkinWithLocalOverride(DEFAULT_HOME_CONFIG, '2026-06-15', null).skinId).toBe(
+      'default',
+    )
+  })
+
+  it('uses concise New Year greeting copy for the lantern pet', () => {
+    expect(DEFAULT_NEWYEAR_EGG.tapText).toBe('元旦快乐！')
+    expect(DEFAULT_NEWYEAR_EGG.tapText).not.toContain('再点')
   })
 })

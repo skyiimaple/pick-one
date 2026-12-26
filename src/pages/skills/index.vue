@@ -9,12 +9,15 @@ import {
   getHomeCardById,
   isEasterEggUnlocked,
   loadCachedHomeConfig,
-  resolveActiveSkin,
+  loadDevSkinOverride,
+  resolveSkinWithLocalOverride,
   sanitizeHomeConfig,
   saveCachedHomeConfig,
+  saveDevSkinOverride,
   unlockEasterEgg,
   type EasterEggConfig,
   type HomeRemoteConfig,
+  type SkinId,
 } from '../../lib/home-config'
 import { storage } from '../../lib/platform'
 import { generateHomeSnowLayout } from '../../lib/snow-layout'
@@ -59,14 +62,77 @@ const SNOWFLAKES: readonly SnowflakeSpec[] = Array.from({ length: 28 }, (_, i) =
 const BACK_FLAKES = SNOWFLAKES.filter((f) => f.layer === 'back')
 const FRONT_FLAKES = SNOWFLAKES.filter((f) => f.layer === 'front')
 
+interface EmberSpec {
+  id: number
+  left: string
+  bottom: string
+  size: string
+  duration: string
+  delay: string
+  opacity: number
+}
+
+const NY_EMBERS: readonly EmberSpec[] = Array.from({ length: 22 }, (_, i) => {
+  const leftPct = ((i * 43 + 11) % 94) + 3
+  const bottomPct = (i * 19) % 45
+  const sizePx = 2.4 + (i % 4) * 1.1
+  const durSec = 6.2 + (i % 5) * 1.3
+  const delaySec = -((i * 1.13) % durSec)
+  return {
+    id: i,
+    left: `${leftPct}%`,
+    bottom: `${bottomPct}%`,
+    size: `${sizePx.toFixed(1)}px`,
+    duration: `${durSec.toFixed(2)}s`,
+    delay: `${delaySec.toFixed(2)}s`,
+    opacity: 0.38 + (i % 4) * 0.14,
+  }
+})
+
+interface SkinOption {
+  id: SkinId | null
+  label: string
+  shortLabel: string
+}
+
+const DEV_SKIN_OPTIONS: readonly SkinOption[] = [
+  { id: null, label: '自动 (按日期)', shortLabel: '自动' },
+  { id: 'default', label: '默认', shortLabel: '默认' },
+  { id: 'winter-snow', label: '圣诞雪夜', shortLabel: '圣诞雪夜' },
+  { id: 'new-year', label: '2027 元旦', shortLabel: '2027元旦' },
+]
+
+function isLocalDevEnv(): boolean {
+  if (typeof DEV_SKIN_SWITCHER === 'boolean' && DEV_SKIN_SWITCHER) return true
+  try {
+    return Taro.getAccountInfoSync?.()?.miniProgram?.envVersion === 'develop'
+  } catch {
+    return false
+  }
+}
+
+const showDevSkinSwitcher = isLocalDevEnv()
+const localSkinOverride = ref<SkinId | null>(
+  showDevSkinSwitcher ? loadDevSkinOverride(storage) : null,
+)
+const skinMenuOpen = ref(false)
+
+const currentSkinLabel = computed(
+  () =>
+    DEV_SKIN_OPTIONS.find((opt) => opt.id === localSkinOverride.value)?.shortLabel ?? '自动',
+)
+
 const remoteConfig = ref<HomeRemoteConfig>(loadCachedHomeConfig(storage))
 const today = ref(shanghaiDate())
 const pageActive = ref(true)
 const justUnlockedCardId = ref<string | null>(null)
 const unlockTick = ref(0)
 
-const activeTheme = computed(() => resolveActiveSkin(remoteConfig.value, today.value))
+const activeTheme = computed(() =>
+  resolveSkinWithLocalOverride(remoteConfig.value, today.value, localSkinOverride.value),
+)
 const isSnowSkin = computed(() => activeTheme.value.skinId === 'winter-snow')
+const isNewYearSkin = computed(() => activeTheme.value.skinId === 'new-year')
 const eggUnlocked = computed(() => {
   void unlockTick.value
   return isEasterEggUnlocked(storage, activeTheme.value.easterEgg)
@@ -89,17 +155,23 @@ const snowVisitSeq = ref(0)
 let hasShownOnce = false
 let fetchingConfig = false
 
-function syncNavigationBar(skinId: 'default' | 'winter-snow') {
+function syncNavigationBar(skinId: SkinId) {
   if (typeof Taro.setNavigationBarColor !== 'function') return
   const colors =
     skinId === 'winter-snow'
       ? { frontColor: '#ffffff', backgroundColor: '#071529' }
-      : { frontColor: '#000000', backgroundColor: '#f7f6f1' }
+      : skinId === 'new-year'
+        ? { frontColor: '#ffffff', backgroundColor: '#14070d' }
+        : { frontColor: '#000000', backgroundColor: '#f7f6f1' }
   void Taro.setNavigationBarColor(colors).catch(() => {})
   if (typeof Taro.setBackgroundColor === 'function') {
-    void Taro.setBackgroundColor({
-      backgroundColor: skinId === 'winter-snow' ? '#061121' : '#efeee9',
-    }).catch(() => {})
+    const bg =
+      skinId === 'winter-snow'
+        ? '#061121'
+        : skinId === 'new-year'
+          ? '#12050a'
+          : '#efeee9'
+    void Taro.setBackgroundColor({ backgroundColor: bg }).catch(() => {})
   }
 }
 
@@ -127,7 +199,25 @@ async function refreshRemoteConfig() {
 }
 
 function openSkill(skill: HomeCardItem) {
+  skinMenuOpen.value = false
   void Taro.navigateTo({ url: skill.url })
+}
+
+function toggleSkinMenu() {
+  skinMenuOpen.value = !skinMenuOpen.value
+}
+
+function selectDevSkin(skinId: SkinId | null) {
+  localSkinOverride.value = skinId
+  saveDevSkinOverride(storage, skinId)
+  skinMenuOpen.value = false
+  if (typeof Taro.vibrateShort === 'function') {
+    void Taro.vibrateShort({ type: 'light' }).catch(() => {})
+  }
+  if (activeTheme.value.skinId === 'winter-snow') {
+    snowLayout.value = generateHomeSnowLayout(Math.max(3, visibleCards.value.length))
+    snowVisitSeq.value += 1
+  }
 }
 
 function onUnlockEgg(egg: EasterEggConfig) {
@@ -193,6 +283,28 @@ useDidHide(() => {
       </view>
     </template>
 
+    <template v-if="isNewYearSkin">
+      <view class="ny-aurora" aria-hidden="true" />
+      <view class="ny-firework-glow ny-glow-left" aria-hidden="true" />
+      <view class="ny-firework-glow ny-glow-right" aria-hidden="true" />
+      <view class="ny-ember-layer" aria-hidden="true">
+        <view
+          v-for="ember in NY_EMBERS"
+          :key="ember.id"
+          class="ny-ember"
+          :style="{
+            left: ember.left,
+            bottom: ember.bottom,
+            width: ember.size,
+            height: ember.size,
+            opacity: ember.opacity,
+            animationDuration: ember.duration,
+            animationDelay: ember.delay,
+          }"
+        />
+      </view>
+    </template>
+
     <view class="skills-content">
       <view class="skills-mast">
         <view v-if="isSnowSkin" class="snow-title-wrap" aria-label="PickOne">
@@ -224,6 +336,15 @@ useDidHide(() => {
             />
           </view>
         </view>
+        <view v-else-if="isNewYearSkin" class="ny-title-wrap" aria-label="PickOne 2027">
+          <text v-for="(ch, idx) in TITLE_LETTERS" :key="idx" class="ny-title-char">{{ ch }}</text>
+          <view class="ny-year-charm" aria-hidden="true">
+            <view class="ny-charm-cord" />
+            <view class="ny-charm-tag">
+              <text class="ny-charm-text">2027</text>
+            </view>
+          </view>
+        </view>
         <view v-else class="default-title-wrap" aria-label="PickOne">
           <text v-for="(ch, idx) in TITLE_LETTERS" :key="idx" class="default-title-char">{{
             ch
@@ -231,7 +352,15 @@ useDidHide(() => {
         </view>
       </view>
 
-      <view class="skills-inner">
+      <view class="skills-scroll-host">
+        <scroll-view
+          class="skills-scroll"
+          :scroll-y="true"
+          :enhanced="true"
+          :show-scrollbar="false"
+          :bounces="false"
+        >
+          <view class="skills-inner">
         <view class="skills-grid">
           <view
             v-for="(skill, idx) in visibleCards"
@@ -302,6 +431,29 @@ useDidHide(() => {
                 <view class="xmas-mid" />
                 <view class="xmas-trunk" />
               </template>
+              <template v-else-if="skill.key === 'countdown'">
+                <view class="flip-emblem-card">
+                  <view class="flip-emblem-hinge" />
+                  <text class="flip-emblem-text">27</text>
+                </view>
+              </template>
+              <template v-else-if="skill.key === 'newyear-wish'">
+                <view class="wax-emblem-disc">
+                  <text class="wax-emblem-text">签</text>
+                </view>
+              </template>
+              <template v-else-if="skill.key === 'newyear-bingo'">
+                <view class="bingo-emblem-grid">
+                  <view v-for="n in 9" :key="n" class="bingo-emblem-dot" :class="{ 'is-lit': n === 1 || n === 5 || n === 9 }" />
+                </view>
+              </template>
+              <template v-else-if="skill.key === 'time-capsule'">
+                <view class="ticket-emblem">
+                  <view class="ticket-emblem-notch notch-l" />
+                  <view class="ticket-emblem-notch notch-r" />
+                  <text class="ticket-emblem-star">✦</text>
+                </view>
+              </template>
               <template v-else-if="skill.key === 'eat'">
                 <view class="eat-steam" />
                 <view class="eat-bowl" />
@@ -351,6 +503,8 @@ useDidHide(() => {
           </view>
           <text class="skills-note-kicker">MORE SOON</text>
         </view>
+          </view>
+        </scroll-view>
       </view>
     </view>
 
@@ -384,5 +538,28 @@ useDidHide(() => {
       :active="pageActive"
       @unlock-egg="onUnlockEgg"
     />
+
+    <view v-if="showDevSkinSwitcher" class="dev-skin-switcher">
+      <view v-if="skinMenuOpen" class="dev-skin-popover" role="menu">
+        <view
+          v-for="opt in DEV_SKIN_OPTIONS"
+          :key="opt.id ?? 'auto'"
+          class="dev-skin-option"
+          :class="{ 'is-active': localSkinOverride === opt.id }"
+          role="menuitem"
+          @tap="selectDevSkin(opt.id)"
+        >
+          <text class="dev-skin-option-text">{{ opt.label }}</text>
+        </view>
+      </view>
+      <view
+        class="dev-skin-trigger"
+        role="button"
+        aria-label="切换本地预览主题"
+        @tap="toggleSkinMenu"
+      >
+        <text class="dev-skin-trigger-text">主题: {{ currentSkinLabel }}</text>
+      </view>
+    </view>
   </view>
 </template>

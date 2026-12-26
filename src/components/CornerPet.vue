@@ -268,7 +268,13 @@ onUnmounted(() => {
     class="corner-pet"
     :class="`pet-skin-${skinId}`"
     role="button"
-    :aria-label="pet === 'snowman' ? '点击雪人' : `点击${zodiac.zh}年宠物`"
+    :aria-label="
+      pet === 'snowman'
+        ? '点击雪人'
+        : pet === 'lantern'
+          ? '点击守岁小灯笼'
+          : `点击${zodiac.zh}年宠物`
+    "
     @tap="onTapPet"
   >
     <view v-if="talking" :key="tapSeq" class="corner-pet-bubble" role="status">
@@ -303,6 +309,27 @@ onUnmounted(() => {
               <view class="cp-hat-brim" />
             </view>
           </view>
+        </view>
+      </view>
+    </template>
+
+    <!-- Lantern (new-year skin) -->
+    <template v-else-if="pet === 'lantern'">
+      <view class="lantern-shadow" />
+      <view :key="tapSeq" class="lantern-tap-wrap" :class="{ 'is-jumping': jumping }">
+        <view class="lantern-actor">
+          <view class="lantern-halo" />
+          <view class="lantern-cord" />
+          <view class="lantern-cap lantern-cap-top" />
+          <view class="lantern-body">
+            <view class="lantern-rib rib-left" />
+            <view class="lantern-rib rib-right" />
+            <view class="lantern-core-glow" />
+            <text class="lantern-mark">27</text>
+          </view>
+          <view class="lantern-cap lantern-cap-bottom" />
+          <view class="lantern-tassel-knot" />
+          <view class="lantern-tassel" />
         </view>
       </view>
     </template>

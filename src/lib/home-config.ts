@@ -4,10 +4,11 @@ import { zodiacForDate, zodiacForYear, type ZodiacMeta } from './zodiac'
 
 export const HOME_CONFIG_API_PATH = '/api/v1/miniapp/pick-one/config'
 export const HOME_CONFIG_CACHE_KEY = 'pickone_home_config_v1'
+export const DEV_SKIN_OVERRIDE_KEY = 'pickone_dev_skin_override_v1'
 export const EGG_UNLOCK_KEY_PREFIX = 'pickone_egg_unlocked_'
 
-export type SkinId = 'default' | 'winter-snow'
-export type PetKind = 'zodiac' | 'snowman'
+export type SkinId = 'default' | 'winter-snow' | 'new-year'
+export type PetKind = 'zodiac' | 'snowman' | 'lantern'
 
 export interface SkinSchedule {
   mode: 'annual' | 'range'
@@ -54,13 +55,15 @@ export interface ResolvedHomeSkin {
 export interface StorageLike {
   getItem(key: string): string | null
   setItem(key: string, value: string): void
+  removeItem?: (key: string) => void
 }
 
-const VALID_SKIN_IDS = new Set<string>(['default', 'winter-snow'])
-const VALID_PET_KINDS = new Set<string>(['zodiac', 'snowman'])
+const VALID_SKIN_IDS = new Set<string>(['default', 'winter-snow', 'new-year'])
+const VALID_PET_KINDS = new Set<string>(['zodiac', 'snowman', 'lantern'])
 
 export const LOCKED_SKIN_PETS: Partial<Record<SkinId, PetKind>> = {
   'winter-snow': 'snowman',
+  'new-year': 'lantern',
 }
 
 export const DEFAULT_WINTER_EGG: EasterEggConfig = {
@@ -72,6 +75,17 @@ export const DEFAULT_WINTER_EGG: EasterEggConfig = {
   tapText: '圣诞节快乐呀！',
   unlockText: '彩蛋解锁！新卡片已出现 🎄🔥',
   unlockedTapText: '彩蛋卡片已经亮出来啦，快点进去嗨！🎄',
+}
+
+export const DEFAULT_NEWYEAR_EGG: EasterEggConfig = {
+  id: 'time-capsule-2027',
+  unlockCard: 'time-capsule',
+  triggerTaps: 3,
+  windowMs: 2200,
+  hintText: '轻点 3 下小灯笼有纪念彩蛋',
+  tapText: '元旦快乐！',
+  unlockText: '时光船票已启封！快去写给 2027 年底的自己',
+  unlockedTapText: '你的 2026→2027 时光船票已就绪，去盖章吧！',
 }
 
 export const DEFAULT_HOME_CONFIG: HomeRemoteConfig = {
@@ -97,6 +111,18 @@ export const DEFAULT_HOME_CONFIG: HomeRemoteConfig = {
       petYearOverride: null,
       cards: ['christmas', 'eat', 'verdict'],
       easterEgg: { ...DEFAULT_WINTER_EGG },
+    },
+    {
+      id: 'new-year',
+      schedule: {
+        mode: 'annual',
+        start: '12-28',
+        end: '01-05',
+      },
+      pet: 'lantern',
+      petYearOverride: null,
+      cards: ['countdown', 'newyear-wish', 'newyear-bingo', 'eat', 'verdict'],
+      easterEgg: { ...DEFAULT_NEWYEAR_EGG },
     },
   ],
 }
@@ -289,6 +315,45 @@ export function saveCachedHomeConfig(
   } catch {
     /* Caching is best-effort. */
   }
+}
+
+export function loadDevSkinOverride(storage: Pick<StorageLike, 'getItem'>): SkinId | null {
+  try {
+    const raw = storage.getItem(DEV_SKIN_OVERRIDE_KEY)
+    return isValidSkinId(raw) ? raw : null
+  } catch {
+    return null
+  }
+}
+
+export function saveDevSkinOverride(
+  storage: Pick<StorageLike, 'setItem' | 'removeItem'>,
+  skinId: SkinId | null,
+): void {
+  try {
+    if (skinId === null) {
+      if (typeof storage.removeItem === 'function') {
+        storage.removeItem(DEV_SKIN_OVERRIDE_KEY)
+      } else {
+        storage.setItem(DEV_SKIN_OVERRIDE_KEY, '')
+      }
+      return
+    }
+    storage.setItem(DEV_SKIN_OVERRIDE_KEY, skinId)
+  } catch {
+    /* Best-effort dev override persistence. */
+  }
+}
+
+export function resolveSkinWithLocalOverride(
+  config: HomeRemoteConfig,
+  ymd: string,
+  localOverride: SkinId | null,
+): ResolvedHomeSkin {
+  if (localOverride) {
+    return resolveActiveSkin({ ...config, forceSkin: localOverride }, ymd)
+  }
+  return resolveActiveSkin(config, ymd)
 }
 
 export function getEggUnlockStorageKey(egg: EasterEggConfig): string {

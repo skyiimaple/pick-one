@@ -2,10 +2,20 @@ import { describe, expect, it } from 'vitest'
 import { PAGE_URLS, SKILLS_CATALOG, preferredSkillKey } from './navigation'
 
 describe('navigation', () => {
-  it('exposes the 2-column home catalog with Christmas Tree, Eat, and Verdict', () => {
-    expect(SKILLS_CATALOG).toHaveLength(3)
-    expect(SKILLS_CATALOG.map((item) => item.key)).toEqual(['christmas', 'eat', 'verdict'])
+  it('exposes the 2-column home catalog with festival and daily skills', () => {
+    expect(SKILLS_CATALOG).toHaveLength(6)
+    expect(SKILLS_CATALOG.map((item) => item.key)).toEqual([
+      'christmas',
+      'countdown',
+      'newyear-wish',
+      'newyear-bingo',
+      'eat',
+      'verdict',
+    ])
     expect(SKILLS_CATALOG.find((item) => item.key === 'christmas')?.tag).toBe('节日')
+    expect(SKILLS_CATALOG.find((item) => item.key === 'countdown')?.tag).toBe('元旦')
+    expect(SKILLS_CATALOG.find((item) => item.key === 'newyear-wish')?.tag).toBe('元旦')
+    expect(SKILLS_CATALOG.find((item) => item.key === 'newyear-bingo')?.tag).toBe('活动')
     expect(SKILLS_CATALOG.find((item) => item.key === 'eat')?.tag).toBeUndefined()
     expect(SKILLS_CATALOG.find((item) => item.key === 'verdict')?.tag).toBeUndefined()
     for (const item of SKILLS_CATALOG) {
@@ -13,7 +23,15 @@ describe('navigation', () => {
       expect(item.title.trim().length).toBeGreaterThan(0)
       expect(item.subtitle.trim().length).toBeGreaterThan(0)
     }
-    expect(Object.keys(PAGE_URLS).sort()).toEqual(['christmas', 'eat', 'skills', 'verdict'])
+    expect(Object.keys(PAGE_URLS).sort()).toEqual([
+      'christmas',
+      'countdown',
+      'eat',
+      'newyear-bingo',
+      'newyear-wish',
+      'skills',
+      'verdict',
+    ])
   })
 
   it('highlights the strictly more frequent skill only when stats are enabled', () => {

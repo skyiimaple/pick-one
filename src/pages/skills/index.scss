@@ -18,6 +18,11 @@
   color: #eef7ff;
 }
 
+.skills-page.skin-new-year {
+  background: linear-gradient(180deg, #14070d 0%, #260c16 44%, #38131d 78%, #471822 100%);
+  color: #fff6e6;
+}
+
 .skills-content {
   position: relative;
   z-index: 6;
@@ -25,9 +30,7 @@
   min-height: 0;
   width: min(440px, calc(100% - 24px));
   margin: 0 auto;
-  padding: 12px 2px 20px;
-  padding-bottom: calc(20px + constant(safe-area-inset-bottom));
-  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  padding: 12px 2px 0;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -39,7 +42,7 @@
   border-right: 3px solid #111111;
   border-top: 3px solid #111111;
   margin-top: 12px;
-  padding: 12px 12px 20px;
+  padding: 12px 12px 0;
   box-shadow: 6px 0 0 #111111;
 }
 
@@ -74,12 +77,36 @@
   color: #111111;
 }
 
-.skills-inner {
+.skills-scroll-host {
+  position: relative;
   flex: 1;
   min-height: 0;
-  padding: 18px 4px 10px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.skills-scroll {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  scrollbar-width: none;
+}
+
+.skills-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  color: transparent;
+}
+
+.skills-inner {
+  padding: 16px 10px 104px;
+  padding-bottom: calc(104px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
 }
 
 .skills-grid {
@@ -147,6 +174,22 @@
 
 .skin-default .accent-blue .skill-emblem {
   background: #eac15f;
+}
+
+.skin-default .accent-gold .skill-emblem {
+  background: #231117;
+}
+
+.skin-default .accent-crimson .skill-emblem {
+  background: #9d1a26;
+}
+
+.skin-default .accent-vermilion .skill-emblem {
+  background: #c84b31;
+}
+
+.skin-default .accent-capsule .skill-emblem {
+  background: #f5dfb0;
 }
 
 .skin-default .skill-title {
@@ -236,6 +279,445 @@
 .accent-blue .skill-emblem {
   background: linear-gradient(145deg, #f1cf76 0%, #cfa142 100%);
   border-color: rgba(255, 242, 202, 0.58);
+}
+
+.accent-gold .skill-emblem {
+  background: linear-gradient(145deg, #2a1118 0%, #16070c 100%);
+  border-color: rgba(246, 211, 139, 0.65);
+}
+
+.accent-crimson .skill-emblem {
+  background: linear-gradient(145deg, #c22839 0%, #7d111f 100%);
+  border-color: rgba(252, 216, 146, 0.68);
+}
+
+.accent-vermilion .skill-emblem {
+  background: linear-gradient(145deg, #d95d39 0%, #9b2c1e 100%);
+  border-color: rgba(252, 224, 168, 0.62);
+}
+
+.accent-capsule .skill-emblem {
+  background: linear-gradient(145deg, #f5d897 0%, #c89444 100%);
+  border-color: rgba(255, 242, 206, 0.85);
+}
+
+/* New Year skin */
+.skin-new-year .skills-mast {
+  border-bottom: 1px solid rgba(246, 211, 139, 0.28);
+  padding-bottom: 14px;
+}
+
+.skin-new-year .skill-tile {
+  border-radius: 18px;
+  border: 1.5px solid rgba(246, 211, 139, 0.34);
+  border-top-color: rgba(255, 232, 180, 0.62);
+  background: linear-gradient(155deg, rgba(132, 34, 48, 0.42) 0%, rgba(44, 14, 24, 0.78) 56%, rgba(22, 7, 13, 0.9) 100%);
+  box-shadow:
+    0 12px 28px rgba(10, 2, 6, 0.5),
+    inset 0 1px 0 rgba(255, 224, 158, 0.22);
+}
+
+.skin-new-year .skill-tile.is-pressed {
+  transform: scale(0.975);
+  border-color: rgba(255, 226, 158, 0.8);
+}
+
+.skin-new-year .skill-code {
+  color: rgba(246, 211, 139, 0.76);
+}
+
+.skin-new-year .skill-tag {
+  border: 1px solid rgba(246, 211, 139, 0.6);
+  background: linear-gradient(135deg, #c72838 0%, #8f1422 100%);
+  color: #fff2cc;
+}
+
+.skin-new-year .skill-title {
+  color: #fff5e1;
+}
+
+.skin-new-year .skill-subtitle {
+  color: rgba(240, 214, 178, 0.78);
+}
+
+.skin-new-year .skills-note {
+  border: 1.5px dashed rgba(246, 211, 139, 0.32);
+  background: rgba(246, 211, 139, 0.06);
+}
+
+.skin-new-year .skills-note-kicker {
+  color: rgba(246, 211, 139, 0.72);
+}
+
+.skill-tile.accent-capsule {
+  border-color: rgba(246, 211, 139, 0.74);
+  background: linear-gradient(155deg, rgba(212, 162, 78, 0.32) 0%, rgba(72, 22, 30, 0.86) 56%, rgba(30, 9, 15, 0.94) 100%);
+  box-shadow:
+    0 12px 28px rgba(10, 2, 6, 0.54),
+    0 0 22px rgba(246, 211, 139, 0.24),
+    inset 0 1px 0 rgba(255, 238, 198, 0.42);
+}
+
+.skin-default .skill-tile.accent-capsule {
+  background: linear-gradient(155deg, #fff8e6 0%, #fbead0 100%);
+  border-color: #9e6b22;
+  box-shadow: 4px 4px 0 #701a28;
+}
+
+.skin-default .skill-tile.accent-capsule .skill-title {
+  color: #5c131f;
+}
+
+/* New Year card emblems */
+.flip-emblem-card {
+  position: relative;
+  width: 34px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1.5px solid #f6d38b;
+  background: linear-gradient(180deg, #351620 0%, #240d14 50%, #1a090f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 235, 190, 0.3);
+}
+
+.flip-emblem-hinge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  background: rgba(12, 4, 8, 0.88);
+  z-index: 2;
+}
+
+.flip-emblem-text {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffe2a4;
+  line-height: 1;
+}
+
+.wax-emblem-disc {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #f6d38b;
+  background: radial-gradient(circle at 35% 30%, #e04252 0%, #9b1524 72%, #680a16 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 2px rgba(246, 211, 139, 0.35);
+}
+
+.wax-emblem-text {
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffe9be;
+  line-height: 1;
+}
+
+.bingo-emblem-grid {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.bingo-emblem-dot {
+  border-radius: 2px;
+  background: rgba(255, 240, 212, 0.38);
+  border: 1px solid rgba(255, 224, 166, 0.55);
+}
+
+.bingo-emblem-dot.is-lit {
+  background: #ffe098;
+  border-color: #fff6dc;
+  box-shadow: 0 0 6px rgba(255, 224, 152, 0.72);
+}
+
+.ticket-emblem {
+  position: relative;
+  width: 36px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1.5px solid #5e1a24;
+  background: linear-gradient(135deg, #fff5db 0%, #e8c479 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticket-emblem-notch {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #d9ac59;
+  border: 1px solid #5e1a24;
+}
+
+.ticket-emblem-notch.notch-l {
+  left: -4px;
+}
+
+.ticket-emblem-notch.notch-r {
+  right: -4px;
+}
+
+.ticket-emblem-star {
+  font-size: 13px;
+  color: #8f1625;
+  line-height: 1;
+}
+
+/* New Year atmosphere */
+.ny-aurora {
+  position: fixed;
+  top: -12%;
+  left: -18%;
+  right: -18%;
+  height: 56vh;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 65% 48% at 22% 28%, rgba(246, 194, 96, 0.18), transparent 70%),
+    radial-gradient(ellipse 58% 46% at 80% 24%, rgba(218, 56, 78, 0.22), transparent 72%),
+    radial-gradient(ellipse 72% 40% at 50% 60%, rgba(246, 211, 139, 0.1), transparent 74%);
+  animation: auroraDrift 16s ease-in-out infinite alternate;
+}
+
+.ny-firework-glow {
+  position: fixed;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle, rgba(255, 214, 134, 0.22) 0%, rgba(218, 56, 78, 0.08) 42%, transparent 72%);
+  animation: nyBloom 7.5s ease-in-out infinite;
+}
+
+.ny-glow-left {
+  top: 6%;
+  left: -40px;
+}
+
+.ny-glow-right {
+  top: 18%;
+  right: -48px;
+  animation-delay: -3.6s;
+}
+
+.ny-ember-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.ny-ember {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8e2 0%, #f6c972 58%, rgba(246, 194, 96, 0) 100%);
+  box-shadow: 0 0 8px rgba(246, 211, 139, 0.55);
+  animation-name: nyEmberRise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.ny-title-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 12px;
+  padding-right: 46px;
+}
+
+.ny-title-char {
+  display: block;
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #f8de9f;
+  text-shadow:
+    0 0 18px rgba(246, 200, 108, 0.42),
+    0 3px 10px rgba(10, 2, 5, 0.8);
+}
+
+.ny-year-charm {
+  position: absolute;
+  right: 0;
+  top: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: nyCharmSway 4.2s ease-in-out infinite;
+}
+
+.ny-charm-cord {
+  width: 2px;
+  height: 12px;
+  background: #f6d38b;
+}
+
+.ny-charm-tag {
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1.5px solid #f6d38b;
+  background: linear-gradient(155deg, #c92638 0%, #7f1120 100%);
+  box-shadow:
+    0 4px 10px rgba(10, 2, 5, 0.5),
+    0 0 12px rgba(246, 211, 139, 0.25);
+}
+
+.ny-charm-text {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #fff2cc;
+  line-height: 1;
+}
+
+@keyframes nyEmberRise {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(14px, -68vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes nyBloom {
+  0%, 100% {
+    transform: scale(0.82);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.85;
+  }
+}
+
+@keyframes nyCharmSway {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+/* Local dev-only theme switcher */
+.dev-skin-switcher {
+  position: fixed;
+  left: 14px;
+  bottom: 20px;
+  bottom: calc(20px + constant(safe-area-inset-bottom));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dev-skin-popover {
+  min-width: 128px;
+  padding: 6px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+}
+
+.dev-skin-option {
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+
+.dev-skin-option-text {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.dev-skin-trigger {
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.dev-skin-trigger-text {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+/* Default skin switcher style */
+.skin-default .dev-skin-trigger,
+.skin-default .dev-skin-popover {
+  background: #fffdf8;
+  border: 2px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+  color: #111111;
+}
+
+.skin-default .dev-skin-option.is-active {
+  background: #111111;
+  color: #fff6e0;
+}
+
+/* Winter snow skin switcher style */
+.skin-winter-snow .dev-skin-trigger,
+.skin-winter-snow .dev-skin-popover {
+  background: rgba(11, 30, 56, 0.9);
+  border: 1px solid rgba(186, 226, 255, 0.56);
+  box-shadow: 0 8px 20px rgba(2, 10, 24, 0.45);
+  color: #eef7ff;
+}
+
+.skin-winter-snow .dev-skin-option.is-active {
+  background: rgba(126, 206, 255, 0.28);
+  color: #ffffff;
+}
+
+/* New Year skin switcher style */
+.skin-new-year .dev-skin-trigger,
+.skin-new-year .dev-skin-popover {
+  background: rgba(36, 10, 18, 0.92);
+  border: 1px solid rgba(246, 211, 139, 0.58);
+  box-shadow: 0 8px 22px rgba(10, 2, 5, 0.55);
+  color: #ffe8b8;
+}
+
+.skin-new-year .dev-skin-option.is-active {
+  background: linear-gradient(135deg, #f3ce80 0%, #c9923e 100%);
+  color: #2b0b14;
 }
 
 .skill-tile.accent-redgreen {

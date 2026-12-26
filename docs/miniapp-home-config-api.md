@@ -30,17 +30,17 @@ DATABASE_URL=... CONFIRM_MINIAPP_CONFIG_MIGRATION=yes pnpm --filter praxis-api e
 
 | 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `defaultSkin` | `'default' \| 'winter-snow'` | 是 | 当没有任何皮肤命中定时规则时的默认皮肤 |
-| `forceSkin` | `'default' \| 'winter-snow' \| null` | 否 | 强制覆盖皮肤（便于灰度测试或临时上线活动），为 `null` 时按定时规则生效 |
+| `defaultSkin` | `'default' \| 'winter-snow' \| 'new-year'` | 是 | 当没有任何皮肤命中定时规则时的默认皮肤 |
+| `forceSkin` | `'default' \| 'winter-snow' \| 'new-year' \| null` | 否 | 强制覆盖皮肤（便于灰度测试或临时上线活动），为 `null` 时按定时规则生效 |
 | `skins` | `SkinConfig[]` | 是 | 各皮肤配置列表 |
 
 ### `SkinConfig`
 
 | 字段 | 类型 | 说明 |
 | :--- | :--- | :--- |
-| `id` | `'default' \| 'winter-snow'` | 皮肤 ID |
+| `id` | `'default' \| 'winter-snow' \| 'new-year'` | 皮肤 ID |
 | `schedule` | `SkinSchedule \| null` | 生效时间窗口；`null` 表示不参与定时触发 |
-| `pet` | `'zodiac' \| 'snowman'` | 右下角宠物形象：`zodiac` 为按**公历年份**自动计算的 12 生肖动态萌宠，`snowman` 为圣诞帽小雪人 |
+| `pet` | `'zodiac' \| 'snowman' \| 'lantern'` | 右下角宠物形象：`zodiac` 为按**公历年份**自动计算的 12 生肖动态萌宠，`snowman` 为圣诞帽小雪人，`lantern` 为暖金守岁小灯笼 |
 | `petYearOverride` | `number \| null` | 可选，测试用年份覆盖（如 `2024` 显示龙），正常传 `null` |
 | `cards` | `string[]` | 该皮肤下主页上架的卡片 ID 列表及排序 |
 | `easterEgg` | `EasterEggConfig \| null` | 该皮肤下绑定的彩蛋配置（固定由**点击右下角宠物**触发）；`null` 表示无彩蛋 |
@@ -84,6 +84,10 @@ DATABASE_URL=... CONFIRM_MINIAPP_CONFIG_MIGRATION=yes pnpm --filter praxis-api e
 | `verdict` | 抛硬币 | 日常决策卡片 |
 | `christmas` | 圣诞树 | 3D 冬夜极光粒子圣诞树 |
 | `redgreen` | 红配绿树 | 复古东北大花 × 霓虹迪斯科土酷圣诞树（通常作为 `easterEgg.unlockCard` 隐藏解锁） |
+| `countdown` | 跨年翻页钟 | 全屏 / 横屏 3D 翻页倒计时、最后 10 秒聚焦倒数、零点烟花与模拟演示入口 |
+| `newyear-wish` | 年度第一签 | 长按火漆印章 / 摇一摇拆启年度关键字签卡并支持保存烫金签图 |
+| `newyear-bingo` | 新年九宫格 | 3×3 心愿 Bingo（锁格重摇、打卡连线、保存海报） |
+| `time-capsule` | 时光船票 | 2026→2027 跨年纪念船票与可封存时光胶囊（通常作为元旦皮肤 `easterEgg.unlockCard` 隐藏解锁） |
 
 > 客户端会忽略未知卡片 ID 并自动去重，后续新增卡片只需前端注册后即可在后台直接上架。
 
@@ -124,6 +128,27 @@ DATABASE_URL=... CONFIRM_MINIAPP_CONFIG_MIGRATION=yes pnpm --filter praxis-api e
           "tapText": "圣诞节快乐呀！",
           "unlockText": "彩蛋解锁！新卡片已出现 🎄🔥",
           "unlockedTapText": "彩蛋卡片已经亮出来啦，快点进去嗨！🎄"
+        }
+      },
+      {
+        "id": "new-year",
+        "schedule": {
+          "mode": "annual",
+          "start": "12-28",
+          "end": "01-05"
+        },
+        "pet": "lantern",
+        "petYearOverride": null,
+        "cards": ["countdown", "newyear-wish", "newyear-bingo", "eat", "verdict"],
+        "easterEgg": {
+          "id": "time-capsule-2027",
+          "unlockCard": "time-capsule",
+          "triggerTaps": 3,
+          "windowMs": 2200,
+          "hintText": "轻点 3 下小灯笼有纪念彩蛋",
+          "tapText": "元旦快乐！",
+          "unlockText": "时光船票已启封！快去写给 2027 年底的自己",
+          "unlockedTapText": "你的 2026→2027 时光船票已就绪，去盖章吧！"
         }
       }
     ]

@@ -1,4 +1,10 @@
-export type SkillKey = 'christmas' | 'eat' | 'verdict'
+export type SkillKey =
+  | 'christmas'
+  | 'eat'
+  | 'verdict'
+  | 'countdown'
+  | 'newyear-wish'
+  | 'newyear-bingo'
 
 export interface SkillItem {
   key: SkillKey
@@ -6,12 +12,15 @@ export interface SkillItem {
   subtitle: string
   badge: string
   tag?: string
-  accent: 'aurora' | 'amber' | 'blue'
+  accent: 'aurora' | 'amber' | 'blue' | 'gold' | 'crimson' | 'vermilion'
   url: string
 }
 
 export const PAGE_URLS = {
   christmas: '/pages/christmas/index',
+  countdown: '/pages/countdown/index',
+  'newyear-wish': '/pages/newyear-wish/index',
+  'newyear-bingo': '/pages/newyear-bingo/index',
   skills: '/pages/skills/index',
   eat: '/pages/index/index',
   verdict: '/pages/verdict/index',
@@ -27,6 +36,33 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     tag: '节日',
     accent: 'aurora',
     url: PAGE_URLS.christmas,
+  },
+  {
+    key: 'countdown',
+    title: '跨年翻页钟',
+    subtitle: '全屏翻页 · 零点烟花盛典',
+    badge: '2027',
+    tag: '元旦',
+    accent: 'gold',
+    url: PAGE_URLS.countdown,
+  },
+  {
+    key: 'newyear-wish',
+    title: '年度第一签',
+    subtitle: '长按火漆 · 揭启年度一字',
+    badge: 'WISH',
+    tag: '元旦',
+    accent: 'crimson',
+    url: PAGE_URLS['newyear-wish'],
+  },
+  {
+    key: 'newyear-bingo',
+    title: '新年九宫格',
+    subtitle: '随机心愿 · 锁格全年打卡',
+    badge: 'BINGO',
+    tag: '活动',
+    accent: 'vermilion',
+    url: PAGE_URLS['newyear-bingo'],
   },
   {
     key: 'eat',

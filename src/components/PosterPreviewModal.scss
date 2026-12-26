@@ -1,0 +1,135 @@
+.poster-modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  padding: 20px 18px;
+  padding-bottom: calc(20px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  background: rgba(10, 3, 6, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.poster-modal-card {
+  width: 100%;
+  max-width: 380px;
+  max-height: 90vh;
+  padding: 16px 16px 18px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(246, 211, 139, 0.56);
+  background: linear-gradient(165deg, #2e0d18 0%, #1b070e 65%, #120409 100%);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.72),
+    0 0 36px rgba(246, 200, 108, 0.16);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  animation: posterModalIn 0.28s cubic-bezier(0.2, 1.25, 0.35, 1) both;
+}
+
+.poster-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.poster-modal-title {
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  font-size: 17px;
+  font-weight: 900;
+  color: #ffe8b8;
+}
+
+.poster-modal-close {
+  margin: 0;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 211, 139, 0.34);
+  background: rgba(255, 232, 184, 0.08);
+  color: #ffe8b8;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.poster-modal-close::after,
+.poster-modal-btn::after {
+  border: none;
+}
+
+.poster-preview-frame {
+  width: 100%;
+  height: 58vh;
+  max-height: 460px;
+  min-height: 260px;
+  border-radius: 14px;
+  border: 1px solid rgba(246, 211, 139, 0.28);
+  background: rgba(8, 2, 5, 0.56);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.poster-preview-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.poster-modal-hint {
+  display: block;
+  margin: 10px 0 14px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(240, 214, 178, 0.78);
+}
+
+.poster-modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.poster-modal-btn {
+  margin: 0;
+  height: 42px;
+  line-height: 42px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.poster-modal-btn.is-secondary {
+  flex: 1;
+  border: 1px solid rgba(246, 211, 139, 0.34);
+  background: rgba(54, 16, 28, 0.7);
+  color: rgba(255, 232, 184, 0.88);
+}
+
+.poster-modal-btn.is-primary {
+  flex: 2;
+  background: linear-gradient(135deg, #f6d38b 0%, #c9923e 100%);
+  color: #2b0b14;
+}
+
+.poster-modal-btn:disabled {
+  opacity: 0.72;
+}
+
+@keyframes posterModalIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

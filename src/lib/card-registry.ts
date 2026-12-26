@@ -1,7 +1,8 @@
 import { SKILLS_CATALOG, type SkillKey } from './navigation'
 import { RED_GREEN_EGG_CARD } from './redgreen-tree'
+import { TIME_CAPSULE_EGG_CARD } from './time-capsule'
 
-export type HomeCardId = SkillKey | 'redgreen'
+export type HomeCardId = SkillKey | 'redgreen' | 'time-capsule'
 
 export interface HomeCardItem {
   key: HomeCardId
@@ -9,15 +10,19 @@ export interface HomeCardItem {
   subtitle: string
   badge: string
   tag?: string
-  accent: 'aurora' | 'amber' | 'blue' | 'redgreen'
+  accent: 'aurora' | 'amber' | 'blue' | 'redgreen' | 'gold' | 'crimson' | 'vermilion' | 'capsule'
   url: string
 }
 
 const registry: Record<HomeCardId, HomeCardItem> = {
   christmas: SKILLS_CATALOG.find((item) => item.key === 'christmas')!,
+  countdown: SKILLS_CATALOG.find((item) => item.key === 'countdown')!,
+  'newyear-wish': SKILLS_CATALOG.find((item) => item.key === 'newyear-wish')!,
+  'newyear-bingo': SKILLS_CATALOG.find((item) => item.key === 'newyear-bingo')!,
   eat: SKILLS_CATALOG.find((item) => item.key === 'eat')!,
   verdict: SKILLS_CATALOG.find((item) => item.key === 'verdict')!,
   redgreen: RED_GREEN_EGG_CARD,
+  'time-capsule': TIME_CAPSULE_EGG_CARD,
 }
 
 export const HOME_CARD_REGISTRY: Readonly<Record<HomeCardId, HomeCardItem>> = registry

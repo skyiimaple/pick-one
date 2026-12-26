@@ -1,0 +1,417 @@
+.cap-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #16070d 0%, #2a0d17 48%, #14050a 100%);
+  color: #fff4df;
+}
+
+.cap-glow {
+  position: fixed;
+  top: -10%;
+  left: -16%;
+  right: -16%;
+  height: 45vh;
+  pointer-events: none;
+  background: radial-gradient(ellipse 64% 52% at 50% 30%, rgba(246, 200, 108, 0.16), transparent 72%);
+}
+
+.cap-inner {
+  position: relative;
+  z-index: 2;
+  padding: 18px 16px 40px;
+  padding-bottom: calc(40px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  max-width: 440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.cap-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.cap-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: rgba(246, 211, 139, 0.8);
+}
+
+.cap-title {
+  display: block;
+  margin-top: 6px;
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  font-size: 25px;
+  font-weight: 900;
+  color: #ffe8b8;
+}
+
+.cap-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(240, 214, 178, 0.74);
+}
+
+/* Boarding Pass Ticket */
+.ticket-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #fff8e8 0%, #f1dab0 100%);
+  color: #4c151e;
+  border: 1.5px solid #e2bc72;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
+  margin-bottom: 18px;
+}
+
+.ticket-band {
+  padding: 12px 16px;
+  background: linear-gradient(90deg, #6f1422 0%, #8d1b2c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket-band-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #ffe9be;
+}
+
+.ticket-no {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f6d38b;
+}
+
+.ticket-body {
+  padding: 18px 16px 16px;
+}
+
+.ticket-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.ticket-year-block {
+  text-align: center;
+}
+
+.ticket-year {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  color: #5c121e;
+}
+
+.ticket-zodiac {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #8b5b2a;
+}
+
+.ticket-arrow {
+  font-size: 24px;
+  font-weight: 800;
+  color: #b48036;
+}
+
+.ticket-divider {
+  position: relative;
+  margin: 18px -16px 14px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.ticket-dash {
+  flex: 1;
+  margin: 0 18px;
+  border-top: 1.5px dashed rgba(111, 20, 34, 0.3);
+}
+
+.ticket-notch {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #240b14;
+}
+
+.ticket-notch.notch-l {
+  left: -9px;
+}
+
+.ticket-notch.notch-r {
+  right: -9px;
+}
+
+.ticket-memory {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(111, 20, 34, 0.08);
+  text-align: center;
+}
+
+.ticket-memory-text {
+  font-size: 13px;
+  color: #531722;
+  font-weight: 600;
+}
+
+.ticket-memory-num {
+  margin: 0 3px;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: #a61a2c;
+}
+
+.ticket-meta-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket-meta-label {
+  display: block;
+  font-size: 10px;
+  color: #8e6742;
+}
+
+.ticket-meta-value {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4c151e;
+}
+
+.witness-stamp {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 2px solid #b41f32;
+  transform: rotate(-7deg);
+  text-align: center;
+  background: rgba(255, 240, 232, 0.65);
+}
+
+.witness-stamp-title {
+  display: block;
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  font-size: 12px;
+  font-weight: 900;
+  color: #b41f32;
+  line-height: 1.1;
+}
+
+.witness-stamp-date {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  color: #b41f32;
+}
+
+.witness-pending {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px dashed #a61a2c;
+  background: rgba(166, 26, 44, 0.08);
+}
+
+.witness-pending-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9b1a2a;
+}
+
+/* Capsule Panel */
+.capsule-panel {
+  position: relative;
+  padding: 18px 16px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(246, 211, 139, 0.36);
+  background: rgba(44, 14, 24, 0.78);
+  margin-bottom: 16px;
+}
+
+.capsule-panel.is-sealed {
+  border-color: rgba(246, 211, 139, 0.62);
+  background: linear-gradient(155deg, rgba(84, 22, 34, 0.78) 0%, rgba(28, 9, 15, 0.9) 100%);
+}
+
+.capsule-seal-badge {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #f6d38b;
+  background: #b62034;
+}
+
+.capsule-seal-badge-text {
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff2cc;
+}
+
+.capsule-panel-title {
+  display: block;
+  font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffe8b8;
+}
+
+.capsule-panel-desc {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(240, 214, 178, 0.74);
+}
+
+.capsule-tags {
+  margin: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.capsule-tag {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 211, 139, 0.3);
+  background: rgba(20, 6, 12, 0.45);
+}
+
+.capsule-tag.is-active {
+  border-color: #f6d38b;
+  background: linear-gradient(135deg, #f3ce80 0%, #c9923e 100%);
+}
+
+.capsule-tag-text {
+  font-size: 12px;
+  color: rgba(255, 238, 204, 0.85);
+}
+
+.capsule-tag.is-active .capsule-tag-text {
+  color: #2c0b14;
+  font-weight: 800;
+}
+
+.capsule-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(246, 211, 139, 0.34);
+  background: rgba(14, 4, 8, 0.5);
+  color: #fff5e0;
+  font-size: 13px;
+  line-height: 1.55;
+  box-sizing: border-box;
+}
+
+.capsule-placeholder {
+  color: rgba(240, 214, 178, 0.42);
+}
+
+.capsule-counter {
+  display: block;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  text-align: right;
+  font-size: 11px;
+  color: rgba(240, 214, 178, 0.54);
+}
+
+.capsule-saved-tags {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.capsule-saved-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 211, 139, 0.48);
+  background: rgba(246, 211, 139, 0.14);
+  font-size: 12px;
+  color: #ffe8b8;
+}
+
+.capsule-saved-letter {
+  margin: 12px 0 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(12, 4, 8, 0.42);
+  border-left: 3px solid #f6d38b;
+}
+
+.capsule-saved-letter-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #fff4df;
+}
+
+/* Buttons */
+.cap-btn {
+  margin: 0;
+  width: 100%;
+  height: 44px;
+  line-height: 44px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.cap-btn::after {
+  border: none;
+}
+
+.cap-btn.is-primary {
+  background: linear-gradient(135deg, #f6d38b 0%, #c9923e 100%);
+  color: #2b0b14;
+}
+
+.cap-btn.is-crimson {
+  background: linear-gradient(135deg, #c92638 0%, #861423 100%);
+  border: 1px solid rgba(246, 211, 139, 0.55);
+  color: #fff4d6;
+}
+
+.cap-btn.is-muted {
+  height: 38px;
+  line-height: 38px;
+  border: 1px solid rgba(246, 211, 139, 0.34);
+  background: rgba(28, 9, 15, 0.65);
+  color: rgba(240, 214, 178, 0.8);
+  font-size: 12px;
+}
+
+.cap-render-canvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 320px;
+  height: 450px;
+  opacity: 0.001;
+  pointer-events: none;
+  z-index: -1;
+}
