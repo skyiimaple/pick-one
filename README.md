@@ -1,37 +1,81 @@
 # PickOne · 选一个就好
 
-Taro 4.3 / Vue 3 微信小程序，同一个 AppID 下包含 Verdict 与 Eat What 两个原生底部菜单。
+基于 **Taro 4.3 + Vue 3** 构建的微信小程序，同一个 AppID 下包含「今天吃啥（Eat What）」与「Verdict（硬币/转盘决定）」两个原生底部菜单，后端接口复用 **`vork-server`**（`https://api.vorkweb.cn`）。
+
+- **AppID**：`wx3569cf7291deb33f`（见 [`project.config.json`](./project.config.json)）
+- **运行要求**：微信开发者工具 + pnpm `10.33.3`
+
+## 核心功能
+
+- **今天吃啥（Eat What）**：固定为首个 Tab，保留定位与餐馆推荐逻辑；位置配置与真机检查详见 [`LOCATION.md`](./LOCATION.md)。
+- **Verdict（硬币 / 转盘）**：输入问题并选择硬币或转盘模式。硬币正面为 `1`、反面为 `0`（「我选」仅表达期待，不影响随机结果）；转盘为固定双色四扇区、指针旋转减速落定。动画中防重复抽取，切后台取消未完成结果（已移除重力感应，仅按钮触发）。
+- **Jev 结构化解读**：填写问题且结果落定后，异步调用 `/api/v1/jev/evaluate`（复用服务端 Key，前端不保存 Key）从四句本地文案中选择一句温和解读，不改变随机结果、不阻塞动画；再次抽取、改写问题、切换模式/支持面或隐藏页面会忽略旧响应。
+- **本地彩蛋统计**：两页彩蛋图标可开启本地统计设置（默认关闭），仅记录成功的决定/抽取次数到本地存储，不上传；下次冷启动优先展示次数更多的页签，平局或关闭时展示「今天吃啥」。
+
+## 架构与目录结构
 
 ![PickOne 架构图](./docs/architecture.svg)
 
-## 本地开发
-
-```sh
-pnpm install
-pnpm dev
-pnpm test
-pnpm typecheck
-pnpm build:weapp:release
+```text
+pick-one/
+├── config/                 # Taro 构建配置
+├── docs/architecture.svg   # 项目架构图
+├── scripts/                # 辅助脚本（如底栏图标生成 generate-pick-one-icons.py）
+├── src/
+│   ├── assets/             # 静态资源与图标
+│   ├── components/         # 通用组件
+│   ├── composables/        # 组合式函数
+│   ├── lib/api.ts          # 后端请求封装（对接 api.vorkweb.cn）
+│   ├── pages/              # Eat What 与 Verdict 页面
+│   ├── shared/             # 内联的通用类型与纯函数
+│   ├── app.config.ts       # 小程序页面与 TabBar 配置
+│   └── app.ts              # 应用入口
+├── LOCATION.md             # 定位权限与真机检查说明
+└── project.config.json     # 微信开发者工具配置（miniprogramRoot: dist/）
 ```
 
-微信开发者工具导入本仓库根目录，编译目录仍为 `dist/`，AppID 没有改变。域名校验保持开启；真实接口使用 https://api.vorkweb.cn。通用类型与纯函数内联在 `src/shared/`，请求走本地 `src/lib/api.ts`。
+> 底栏本地图标可用 `python3 scripts/generate-pick-one-icons.py` 重新生成。
 
-## Verdict
+## 快速开始
 
-默认进入 Verdict：输入问题、选择硬币/转盘模式。硬币正面为 1、反面为 0；“我选”仅表达期待，不影响随机结果。转盘为双色交替的四个 0/1 扇区，盘固定，指针旋转并减速至最终结果。动画中防止重复抽取，切后台取消未完成结果。
+### 1. 安装依赖
 
-Verdict 已移除重力感应，仅通过按钮开始。只保存模式和支持的面，旧版感应偏好被忽略；问题和结果不持久化；填写问题时，结果落定后发送到已有 Jev 代理选择一句温和解读，不改变随机结果。未填问题不请求，失败保留本地提示。
+```bash
+pnpm install
+```
 
-Eat What 保留原页面地址、定位和餐馆推荐逻辑；位置配置与真机检查见 LOCATION.md。底栏本地图标可用 `python3 scripts/generate-pick-one-icons.py` 重新生成。
+### 2. 配置接口地址
 
-编译和模拟测试不代表微信真机验收。上线前检查：两个 tab 切换、正反终态、转盘指针与结果一致、重复点击、动画中切后台、安全区及 Eat What 定位与推荐。
+- 正式构建通过脚本内置 `TARO_APP_API_BASE_URL=https://api.vorkweb.cn`，前端不存储任何服务端 API Key。
 
-## 本地彩蛋统计
+### 3. 启动开发编译
 
-今天吃啥固定为第一个 tab。两页的彩蛋图标可打开本地统计设置，默认关闭；开启后，每次成功完成餐馆抽取、Laya/Jev 决定或硬币/转盘决定，给对应页签计数一次，失败和取消不计。下次冷启动优先展示次数更多的页签，平局或关闭时展示今天吃啥。关闭保留次数，清空按钮经确认后将两项归零且保留开关。数据仅写入当前小程序本地存储，不上传；清除小程序数据也会清除统计。
+```bash
+pnpm dev
+```
 
-## Jev 结果解读
+### 4. 导入微信开发者工具
 
-复用 `/api/v1/jev/evaluate` 与服务器 Key。现有 Jev 是结构化判断接口，因此从四句本地文案中选择匹配的一句，并非自由生成文本。硬币/转盘结果完成后才请求，不阻塞动画；再次抽取、修改问题、切换模式/支持面或隐藏页面会忽略旧回复。前端不保存 Key，统计数据不随请求发送。
+打开微信开发者工具，导入本仓库根目录（`miniprogramRoot` 已配置为 `dist/`），保持域名校验开启（`urlCheck: true`）。
 
-验证：94 项测试、类型检查、微信发布编译通过；尚未验证真实 Jev 服务和微信设备上的网络调用。
+## 常用脚本与测试
+
+| 命令 | 说明 |
+| --- | --- |
+| `pnpm dev` / `pnpm dev:weapp` | 以开发模式监听编译微信小程序（输出 `dist/`） |
+| `pnpm build` / `pnpm build:weapp` | 生产模式编译微信小程序 |
+| `pnpm build:weapp:release` | 指定 `TARO_APP_API_BASE_URL=https://api.vorkweb.cn` 执行正式发布编译 |
+| `pnpm typecheck` | 运行 `vue-tsc --noEmit` 类型检查 |
+| `pnpm test` | 运行 Vitest 单元测试 |
+
+## 构建与提审发布
+
+1. 运行 `pnpm test && pnpm typecheck && pnpm build:weapp:release`。
+2. 编译与模拟测试不代表微信真机验收，上传提审前需在真机确认：
+   - 两个 Tab 切换、硬币正反终态、转盘指针与结果一致性；
+   - 重复点击防护、动画中切后台取消逻辑、安全区适配；
+   - Eat What 定位授权与推荐接口、Verdict 在填写问题时的 Jev 真实网络解读。
+
+## 关联项目
+
+- `vork-server`：承载 `eat-what` 后端模块与 `/api/v1/jev/evaluate` 代理接口
