@@ -75,17 +75,21 @@ let shakeGeneration = 0
 let shakeActive = false
 
 function vibrate(type: 'light' | 'medium' | 'heavy' = 'light') {
-  if (typeof Taro.vibrateShort === 'function') {
-    void Taro.vibrateShort({ type }).catch(() => {})
+  if (typeof Taro.vibrateShort !== 'function') return
+  try {
+    const maybePromise = Taro.vibrateShort({ type }) as Promise<unknown> | undefined
+    if (maybePromise && typeof maybePromise.catch === 'function') {
+      void maybePromise.catch(() => {})
+    }
+  } catch {
+    // Ignore unsupported vibration errors
   }
 }
 
 function drawSlip(source: 'tap' | 'shake' = 'tap') {
   if (isDrawing.value) return
-  if (revealResetTimer) {
-    clearTimeout(revealResetTimer)
-    revealResetTimer = null
-  }
+  clearDrawTimers()
+  holding.value = false
   isDrawing.value = true
   justRevealed.value = false
   drawSource.value = source
@@ -109,17 +113,20 @@ function drawSlip(source: 'tap' | 'shake' = 'tap') {
     for (const timer of hapticTimers) clearTimeout(timer)
     hapticTimers = []
 
-    const next = drawNewYearWish('all', currentSlip.value?.id ?? null)
-    currentSlip.value = next
-    revealSeq.value += 1
-    isDrawing.value = false
-    justRevealed.value = true
-    saveNewYearWish(storage, {
-      slipId: next.id,
-      personalNote: '',
-      updatedAt: shanghaiDate(),
-    })
-    vibrate('medium')
+    try {
+      const next = drawNewYearWish('all', currentSlip.value?.id ?? null)
+      currentSlip.value = next
+      revealSeq.value += 1
+      justRevealed.value = true
+      saveNewYearWish(storage, {
+        slipId: next.id,
+        personalNote: '',
+        updatedAt: shanghaiDate(),
+      })
+      vibrate('medium')
+    } finally {
+      isDrawing.value = false
+    }
 
     revealResetTimer = setTimeout(() => {
       revealResetTimer = null
@@ -342,7 +349,6 @@ onUnmounted(() => {
       <!-- Revealed slip card -->
       <view
         v-if="currentSlip"
-        :key="revealSeq"
         class="wish-card"
         :class="[
           `tone-${currentSlip.tone}`,
@@ -429,7 +435,7 @@ onUnmounted(() => {
       <!-- Actions -->
       <view v-if="currentSlip" class="wish-footer-actions">
         <button class="wish-save-btn" :disabled="savingPoster || isDrawing" @tap="openPosterPreview">
-          {{ savingPoster ? '正在生成预览图...' : '保存烫金签图到相册' }}
+          {{ savingPoster ? '正在生成预览图...' : '生成并预览烫金签图' }}
         </button>
       </view>
     </view>

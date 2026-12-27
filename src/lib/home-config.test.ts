@@ -30,16 +30,49 @@ function memoryStorage() {
 }
 
 describe('home-config', () => {
-  it('activates winter-snow Dec 12-27 and new-year Dec 28-Jan 5 annually', () => {
+  it('defaults to the default skin on all dates when no remote admin config is loaded', () => {
     expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-11').skinId).toBe('default')
-    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-12').skinId).toBe('winter-snow')
-    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-25').skinId).toBe('winter-snow')
-    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-27').skinId).toBe('winter-snow')
-    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-28').skinId).toBe('new-year')
-    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-31').skinId).toBe('new-year')
-    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2027-01-01').skinId).toBe('new-year')
-    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2027-01-05').skinId).toBe('new-year')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-12').skinId).toBe('default')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-25').skinId).toBe('default')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-27').skinId).toBe('default')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-28').skinId).toBe('default')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2026-12-31').skinId).toBe('default')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2027-01-01').skinId).toBe('default')
+    expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2027-01-05').skinId).toBe('default')
     expect(resolveActiveSkin(DEFAULT_HOME_CONFIG, '2027-01-06').skinId).toBe('default')
+  })
+
+  it('activates scheduled skins only when provided by remote admin config', () => {
+    const adminConfig = sanitizeHomeConfig({
+      defaultSkin: 'default',
+      forceSkin: null,
+      skins: [
+        { id: 'default', schedule: null, pet: 'zodiac', cards: ['eat', 'verdict'] },
+        {
+          id: 'winter-snow',
+          schedule: { mode: 'annual', start: '12-12', end: '12-27' },
+          pet: 'snowman',
+          cards: ['christmas', 'eat', 'verdict'],
+        },
+        {
+          id: 'new-year',
+          schedule: { mode: 'annual', start: '12-28', end: '01-05' },
+          pet: 'lantern',
+          cards: ['countdown', 'newyear-wish', 'newyear-bingo', 'eat', 'verdict'],
+        },
+      ],
+    })
+    expect(resolveActiveSkin(adminConfig, '2026-12-11').skinId).toBe('default')
+    expect(resolveActiveSkin(adminConfig, '2026-12-12').skinId).toBe('winter-snow')
+    expect(resolveActiveSkin(adminConfig, '2026-12-25').skinId).toBe('winter-snow')
+    expect(resolveActiveSkin(adminConfig, '2026-12-27').skinId).toBe('winter-snow')
+    expect(resolveActiveSkin(adminConfig, '2026-12-28').skinId).toBe('new-year')
+    expect(resolveActiveSkin(adminConfig, '2027-01-05').skinId).toBe('new-year')
+    expect(resolveActiveSkin(adminConfig, '2027-01-06').skinId).toBe('default')
+
+    // Malformed payload or missing schedule falls back to default skin even on holiday dates.
+    expect(resolveActiveSkin(sanitizeHomeConfig(null), '2026-12-25').skinId).toBe('default')
+    expect(resolveActiveSkin(sanitizeHomeConfig({}), '2027-01-01').skinId).toBe('default')
   })
 
   it('supports cross-year annual windows and fixed date ranges', () => {

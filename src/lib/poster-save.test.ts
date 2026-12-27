@@ -75,6 +75,23 @@ describe('saveImageWithPermission', () => {
     expect(deps.showToast).not.toHaveBeenCalled()
   })
 
+  it('prompts openSetting and retries when saveImageToPhotosAlbum fails with auth deny', async () => {
+    const saveMock = vi
+      .fn<PosterSaveDeps['saveImageToPhotosAlbum']>()
+      .mockRejectedValueOnce({ errMsg: 'saveImageToPhotosAlbum:fail auth deny' })
+      .mockResolvedValueOnce({})
+    const deps = createDeps({
+      saveImageToPhotosAlbum: saveMock,
+      showModal: vi.fn(async () => ({ confirm: true })),
+      openSetting: vi.fn(async () => ({ authSetting: { 'scope.writePhotosAlbum': true } })),
+    })
+    const result = await saveImageWithPermission('/tmp/g.png', deps)
+    expect(result).toBe('saved')
+    expect(deps.showModal).toHaveBeenCalledTimes(1)
+    expect(deps.openSetting).toHaveBeenCalledTimes(1)
+    expect(saveMock).toHaveBeenCalledTimes(2)
+  })
+
   it('returns error with retry toast on unknown save failure', async () => {
     const deps = createDeps({
       saveImageToPhotosAlbum: vi.fn(async () => {

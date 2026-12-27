@@ -53,7 +53,9 @@ function onClose() {
     <view class="poster-modal-card" @tap.stop>
       <view class="poster-modal-header">
         <text class="poster-modal-title">{{ title }}</text>
-        <button class="poster-modal-close" aria-label="关闭预览" @tap="onClose">×</button>
+        <button class="poster-modal-close" aria-label="关闭预览" @tap="onClose">
+          <view class="poster-modal-close-icon" aria-hidden="true" />
+        </button>
       </view>
 
       <view class="poster-preview-frame">

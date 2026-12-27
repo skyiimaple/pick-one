@@ -385,6 +385,10 @@
   border: none;
 }
 
+.cap-btn:disabled {
+  opacity: 0.45;
+}
+
 .cap-btn.is-primary {
   background: linear-gradient(135deg, #f6d38b 0%, #c9923e 100%);
   color: #2b0b14;

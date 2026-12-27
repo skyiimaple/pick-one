@@ -102,11 +102,7 @@ export const DEFAULT_HOME_CONFIG: HomeRemoteConfig = {
     },
     {
       id: 'winter-snow',
-      schedule: {
-        mode: 'annual',
-        start: '12-12',
-        end: '12-27',
-      },
+      schedule: null,
       pet: 'snowman',
       petYearOverride: null,
       cards: ['christmas', 'eat', 'verdict'],
@@ -114,11 +110,7 @@ export const DEFAULT_HOME_CONFIG: HomeRemoteConfig = {
     },
     {
       id: 'new-year',
-      schedule: {
-        mode: 'annual',
-        start: '12-28',
-        end: '01-05',
-      },
+      schedule: null,
       pet: 'lantern',
       petYearOverride: null,
       cards: ['countdown', 'newyear-wish', 'newyear-bingo', 'eat', 'verdict'],
@@ -209,8 +201,7 @@ function sanitizeSkin(raw: unknown): SkinConfig | null {
     : [...fallback.cards]
   const resolvedCards = resolveHomeCards(cards)
   const finalCards = resolvedCards.length > 0 ? resolvedCards.map((c) => c.key) : [...fallback.cards]
-  const schedule =
-    s.schedule === undefined ? fallback.schedule ?? null : sanitizeSchedule(s.schedule)
+  const schedule = sanitizeSchedule(s.schedule)
   const easterEgg =
     s.easterEgg === undefined ? fallback.easterEgg ?? null : sanitizeEasterEgg(s.easterEgg)
   return {

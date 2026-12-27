@@ -29,8 +29,14 @@ const progress = computed(() => evaluateBingoProgress(board.value.cells))
 const winningSet = computed(() => new Set(progress.value.winningIndices))
 
 function vibrate(type: 'light' | 'medium' = 'light') {
-  if (typeof Taro.vibrateShort === 'function') {
-    void Taro.vibrateShort({ type }).catch(() => {})
+  if (typeof Taro.vibrateShort !== 'function') return
+  try {
+    const maybePromise = Taro.vibrateShort({ type }) as Promise<unknown> | undefined
+    if (maybePromise && typeof maybePromise.catch === 'function') {
+      void maybePromise.catch(() => {})
+    }
+  } catch {
+    // Ignore unsupported vibration errors
   }
 }
 
@@ -259,7 +265,7 @@ async function savePoster() {
           <button class="bingo-btn is-muted" @tap="onResetProgress">重置打卡</button>
         </view>
         <button class="bingo-btn is-primary" :disabled="savingPoster" @tap="savePoster">
-          {{ savingPoster ? '正在生成预览图...' : '保存 Bingo 卡片到相册' }}
+          {{ savingPoster ? '正在生成预览图...' : '生成并预览 Bingo 卡片' }}
         </button>
       </view>
     </view>

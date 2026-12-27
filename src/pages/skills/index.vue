@@ -6,13 +6,12 @@ import { usePageShare } from '../../composables/use-page-share'
 import { fetchHomeConfig } from '../../lib/api'
 import type { HomeCardItem } from '../../lib/card-registry'
 import {
+  DEFAULT_HOME_CONFIG,
   getHomeCardById,
   isEasterEggUnlocked,
-  loadCachedHomeConfig,
   loadDevSkinOverride,
   resolveSkinWithLocalOverride,
   sanitizeHomeConfig,
-  saveCachedHomeConfig,
   saveDevSkinOverride,
   unlockEasterEgg,
   type EasterEggConfig,
@@ -96,7 +95,7 @@ interface SkinOption {
 }
 
 const DEV_SKIN_OPTIONS: readonly SkinOption[] = [
-  { id: null, label: '自动 (按日期)', shortLabel: '自动' },
+  { id: null, label: '跟随 Admin 配置', shortLabel: 'Admin' },
   { id: 'default', label: '默认', shortLabel: '默认' },
   { id: 'winter-snow', label: '圣诞雪夜', shortLabel: '圣诞雪夜' },
   { id: 'new-year', label: '2027 元旦', shortLabel: '2027元旦' },
@@ -119,10 +118,10 @@ const skinMenuOpen = ref(false)
 
 const currentSkinLabel = computed(
   () =>
-    DEV_SKIN_OPTIONS.find((opt) => opt.id === localSkinOverride.value)?.shortLabel ?? '自动',
+    DEV_SKIN_OPTIONS.find((opt) => opt.id === localSkinOverride.value)?.shortLabel ?? 'Admin',
 )
 
-const remoteConfig = ref<HomeRemoteConfig>(loadCachedHomeConfig(storage))
+const remoteConfig = ref<HomeRemoteConfig>(DEFAULT_HOME_CONFIG)
 const today = ref(shanghaiDate())
 const pageActive = ref(true)
 const justUnlockedCardId = ref<string | null>(null)
@@ -188,11 +187,10 @@ async function refreshRemoteConfig() {
   fetchingConfig = true
   try {
     const raw = await fetchHomeConfig()
-    const clean = sanitizeHomeConfig(raw)
-    remoteConfig.value = clean
-    saveCachedHomeConfig(storage, clean)
+    remoteConfig.value = sanitizeHomeConfig(raw)
   } catch {
-    // Keep cached or built-in fallback config silently.
+    // Fall back to default skin whenever remote config cannot be fetched.
+    remoteConfig.value = DEFAULT_HOME_CONFIG
   } finally {
     fetchingConfig = false
   }

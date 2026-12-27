@@ -131,8 +131,13 @@ export async function saveImageWithPermission(
 ): Promise<SavePosterResult> {
   const deps: PosterSaveDeps = { ...defaultSaveDeps(), ...customDeps }
   try {
-    const setting = await deps.getSetting()
-    const current = setting?.authSetting?.[WRITE_ALBUM_SCOPE]
+    let current: boolean | undefined
+    try {
+      const setting = await deps.getSetting()
+      current = setting?.authSetting?.[WRITE_ALBUM_SCOPE]
+    } catch {
+      current = undefined
+    }
 
     if (current === undefined) {
       try {
@@ -146,7 +151,19 @@ export async function saveImageWithPermission(
       if (!granted) return 'denied'
     }
 
-    await deps.saveImageToPhotosAlbum({ filePath })
+    try {
+      await deps.saveImageToPhotosAlbum({ filePath })
+    } catch (saveErr) {
+      const saveMsg = String((saveErr as { errMsg?: string })?.errMsg || '')
+      if (/auth|deny|authorize/i.test(saveMsg) && !/cancel/i.test(saveMsg)) {
+        const granted = await promptOpenAlbumSetting(deps)
+        if (!granted) return 'denied'
+        await deps.saveImageToPhotosAlbum({ filePath })
+      } else {
+        throw saveErr
+      }
+    }
+
     void deps.showToast({ title: '已保存到相册', icon: 'success' })
     return 'saved'
   } catch (err) {

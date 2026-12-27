@@ -26,6 +26,13 @@ const previewVisible = ref(false)
 const previewImagePath = ref('')
 
 const openCountdownDays = computed(() => daysUntilCapsuleOpen(Date.now(), record.value.toYear))
+const effectiveLetter = computed(() =>
+  (record.value.sealed ? record.value.letter : letterDraft.value).trim(),
+)
+const effectiveKeywords = computed(() =>
+  record.value.sealed ? record.value.keywords : selectedTags.value,
+)
+const hasBlessing = computed(() => effectiveLetter.value.length > 0)
 
 function refreshRecord() {
   const next = ensureTimeCapsule(storage)
@@ -35,8 +42,14 @@ function refreshRecord() {
 }
 
 function vibrate(type: 'light' | 'medium' = 'light') {
-  if (typeof Taro.vibrateShort === 'function') {
-    void Taro.vibrateShort({ type }).catch(() => {})
+  if (typeof Taro.vibrateShort !== 'function') return
+  try {
+    const maybePromise = Taro.vibrateShort({ type }) as Promise<unknown> | undefined
+    if (maybePromise && typeof maybePromise.catch === 'function') {
+      void maybePromise.catch(() => {})
+    }
+  } catch {
+    // Ignore unsupported vibration errors
   }
 }
 
@@ -59,8 +72,8 @@ function onLetterInput(e: Event) {
 }
 
 function onSealCapsule() {
-  if (!letterDraft.value.trim() && selectedTags.value.length === 0) {
-    void Taro.showToast({ title: '选一个关键词或写一句话再封存吧', icon: 'none' })
+  if (!letterDraft.value.trim()) {
+    void Taro.showToast({ title: '请先写下祝福再封存', icon: 'none' })
     return
   }
   const updated = sealTimeCapsule(storage, record.value, {
@@ -114,9 +127,15 @@ function drawWrappedText(
 
 async function saveTicketPoster() {
   if (savingTicket.value) return
+  if (!hasBlessing.value) {
+    void Taro.showToast({ title: '请先写下祝福再生成预览图', icon: 'none' })
+    return
+  }
   savingTicket.value = true
   canvasActive.value = true
   const r = record.value
+  const activeKeywords = effectiveKeywords.value
+  const activeLetter = effectiveLetter.value
   try {
     await nextTick()
     const canvas = await queryCanvas2DNode('#ticket-poster-canvas')
@@ -193,13 +212,13 @@ async function saveTicketPoster() {
     ctx.fillText(memoryLine, W / 2, cardY + 306)
 
     // Keywords
-    if (r.keywords.length > 0) {
+    if (activeKeywords.length > 0) {
       ctx.fillStyle = '#8a5920'
       ctx.font = 'bold 16px sans-serif'
       ctx.fillText('2026 回忆关键词', W / 2, cardY + 362)
       ctx.fillStyle = '#6f1422'
       ctx.font = 'bold 22px serif'
-      ctx.fillText(r.keywords.map((k) => `# ${k}`).join('   '), W / 2, cardY + 402)
+      ctx.fillText(activeKeywords.map((k) => `# ${k}`).join('   '), W / 2, cardY + 402)
     }
 
     // Letter
@@ -210,8 +229,7 @@ async function saveTicketPoster() {
 
     ctx.fillStyle = '#3b151c'
     ctx.font = '21px serif'
-    const letterText = r.letter.trim() || '（尚未写下寄语，期待你在新的一年里慢慢填满）'
-    drawWrappedText(ctx, letterText, cardX + 44, cardY + 516, cardW - 88, 36, 4)
+    drawWrappedText(ctx, activeLetter, cardX + 44, cardY + 516, cardW - 88, 36, 4)
 
     // Midnight witness stamp
     if (r.midnightWitnessed) {
@@ -374,12 +392,18 @@ useDidShow(() => {
         />
         <text class="capsule-counter">{{ letterDraft.length }} / 160</text>
 
-        <button class="cap-btn is-crimson" @tap="onSealCapsule">盖上 2027 邮戳封存</button>
+        <button class="cap-btn is-crimson" :disabled="!letterDraft.trim()" @tap="onSealCapsule">
+          盖上 2027 邮戳封存
+        </button>
       </view>
 
       <!-- Save Poster -->
-      <button class="cap-btn is-primary" :disabled="savingTicket" @tap="saveTicketPoster">
-        {{ savingTicket ? '正在生成预览图...' : '保存纪念船票到相册' }}
+      <button
+        class="cap-btn is-primary"
+        :disabled="savingTicket || !hasBlessing"
+        @tap="saveTicketPoster"
+      >
+        {{ savingTicket ? '正在生成预览图...' : '生成并预览纪念船票' }}
       </button>
     </view>
 
