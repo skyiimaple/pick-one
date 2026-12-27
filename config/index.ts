@@ -15,7 +15,6 @@ export default defineConfig({
   plugins: ['@tarojs/plugin-platform-weapp'],
   defineConstants: {
     API_BASE_URL: JSON.stringify(process.env.TARO_APP_API_BASE_URL || 'https://api.vorkweb.cn'),
-    DEV_SKIN_SWITCHER: JSON.stringify(process.env.NODE_ENV !== 'production'),
   },
   mini: {
     postcss: { pxtransform: { enable: false }, url: { enable: true, config: { limit: 1024 } } },

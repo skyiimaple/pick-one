@@ -5,13 +5,13 @@
   "type": "module",
   "packageManager": "pnpm@10.33.3",
   "scripts": {
-    "dev:weapp": "taro build --type weapp --watch",
-    "build:weapp": "taro build --type weapp",
+    "dev:weapp": "NODE_ENV=development taro build --type weapp --watch",
+    "build:weapp": "NODE_ENV=production taro build --type weapp",
     "test": "vitest run",
     "typecheck": "vue-tsc --noEmit",
-    "build:weapp:release": "TARO_APP_API_BASE_URL=https://api.vorkweb.cn taro build --type weapp",
-    "build": "taro build --type weapp",
-    "dev": "taro build --type weapp --watch"
+    "build:weapp:release": "NODE_ENV=production TARO_APP_API_BASE_URL=https://api.vorkweb.cn taro build --type weapp",
+    "build": "NODE_ENV=production taro build --type weapp",
+    "dev": "NODE_ENV=development taro build --type weapp --watch"
   },
   "dependencies": {
     "@tarojs/components": "4.3.0",

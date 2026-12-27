@@ -102,7 +102,6 @@ const DEV_SKIN_OPTIONS: readonly SkinOption[] = [
 ]
 
 function isLocalDevEnv(): boolean {
-  if (typeof DEV_SKIN_SWITCHER === 'boolean' && DEV_SKIN_SWITCHER) return true
   try {
     return Taro.getAccountInfoSync?.()?.miniProgram?.envVersion === 'develop'
   } catch {
