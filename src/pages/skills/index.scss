@@ -38,12 +38,13 @@
 
 .skin-default .skills-content {
   background: #f7f6f1;
-  border-left: 3px solid #111111;
-  border-right: 3px solid #111111;
-  border-top: 3px solid #111111;
+  border: 3px solid #111111;
   margin-top: 12px;
+  margin-bottom: 14px;
+  margin-bottom: calc(14px + constant(safe-area-inset-bottom));
+  margin-bottom: calc(14px + env(safe-area-inset-bottom));
   padding: 12px 12px 0;
-  box-shadow: 6px 0 0 #111111;
+  box-shadow: 6px 6px 0 #111111;
 }
 
 .skills-mast {
@@ -632,10 +633,10 @@
 /* Local dev-only theme switcher */
 .dev-skin-switcher {
   position: fixed;
-  left: 14px;
-  bottom: 20px;
-  bottom: calc(20px + constant(safe-area-inset-bottom));
-  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: 24px;
+  bottom: 28px;
+  bottom: calc(28px + constant(safe-area-inset-bottom));
+  bottom: calc(28px + env(safe-area-inset-bottom));
   z-index: 30;
   display: flex;
   flex-direction: column;
