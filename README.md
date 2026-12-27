@@ -1,35 +1,43 @@
+<div align="center">
+
 # PickOne · 选一个就好
 
-基于 **Taro 4.3 + Vue 3** 构建的微信小程序，在同一个 AppID 下集成 **Eat What（今天吃啥）** 与 **Verdict（抛硬币 / 转盘做决定）** 两个原生底部菜单。
+基于 Taro 4.3 + Vue 3 的微信小程序 · 今天吃啥 &amp; 快速决策
 
-- **后端服务**：<https://api.vorkweb.cn>
-- **架构与接口**：通用类型与纯函数内联在 `src/shared/`，网络请求走 `src/lib/api.ts`
+[快速上手](#快速上手) · [功能模块与验收](#功能模块与验收清单) · [定位说明](./LOCATION.md)
 
-## 架构概览
+<br />
 
-![PickOne 架构图](./docs/architecture.svg)
+<img alt="PickOne 架构图" src="./docs/architecture.svg" width="100%" />
 
-## 核心模块
+<sub>单 AppID 集成 Eat What 与 Verdict 双原生底栏 · 后端对接 `https://api.vorkweb.cn`</sub>
 
-### Eat What（今天吃啥）
-- 固定作为第一个底部 Tab，保留原页面路径、定位与餐馆推荐逻辑。
-- 定位配置与真机检查说明见 [`LOCATION.md`](./LOCATION.md)。
+</div>
 
-### Verdict（快速决策）
-- 支持输入问题并选择**硬币**（正面 `1` / 反面 `0`）或**转盘**（四扇区 0/1 指针减速停靠）模式；「我选」仅表达期待，不影响随机结果。
-- 仅通过按钮触发，动画过程中防重复点击，切后台自动取消未完成抽取；问题与结果不持久化。
-- **Jev 温和解读**：填写问题后，在结果落定后异步请求 `/api/v1/jev/evaluate` 从四句本地文案中匹配一句温和解读，不阻塞动画也不影响随机结果；前端不保存 Key。
+<br />
 
-### 本地彩蛋统计
-- 两页彩蛋图标均可打开本地统计设置（默认关闭）；开启后仅在本地小程序存储记录各页签成功决策次数（不上传）。
-- 下次冷启动自动优先展示使用次数更多的页签；平局或关闭时默认展示「今天吃啥」。
+## 核心特性
 
-## 快速开始与常用脚本
+- **Eat What（今天吃啥）**：固定首 Tab，结合真机定位与餐馆推荐能力，详细定位配置见 [`LOCATION.md`](./LOCATION.md)。
+- **Verdict（抛硬币 / 转盘做决定）**：支持硬币（正/反）与四扇区转盘模式，动画防重点击、切后台自动取消，问题与结果不持久化。
+- **Jev 温和解读**：填写问题并在结果落定后异步请求 `/api/v1/jev/evaluate` 匹配温和解读，不阻塞动画也不影响随机结果。
+- **本地彩蛋统计**：可选开启本地小程序存储记录各页签成功决策次数（不上传），下次冷启动自动优先展示使用更多的页签。
+
+## 快速上手
 
 ```bash
 pnpm install
 pnpm dev
 ```
+
+> 微信开发者工具直接导入本仓库根目录，编译目录为 `dist/`，域名校验保持开启。如需重新生成底栏图标，可执行 `python3 scripts/generate-pick-one-icons.py`。
+
+## 功能模块与验收清单
+
+<details>
+<summary>常用脚本与上线前真机验收清单</summary>
+
+<br />
 
 | 命令 | 说明 |
 | --- | --- |
@@ -38,18 +46,15 @@ pnpm dev
 | `pnpm typecheck` | 运行 TypeScript 类型检查 |
 | `pnpm build:weapp:release` | 构建微信小程序发布包 |
 
-- 微信开发者工具直接导入本仓库根目录，编译目录为 `dist/`，域名校验保持开启。
-- 如需重新生成底栏本地图标，可执行 `python3 scripts/generate-pick-one-icons.py`。
-
-## 上线前真机验收清单
-
-编译与模拟器测试不替代真机验收，提审前建议核对：
+上线前真机验收核对：
 
 1. 两个原生底部 Tab 切换与安全区适配正常；
 2. 硬币正反终态与转盘指针落点一致；
 3. 连续点击防重与动画中切后台取消逻辑正常；
 4. Eat What 真机定位授权、餐馆推荐与 Jev 真实网络接口调用正常。
 
+</details>
+
 ## 关联项目
 
-- `vork-server`：提供 `eat-what`、`miniapp` 与 `/api/v1/jev/evaluate` 后端接口
+- `vork-server`
