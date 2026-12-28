@@ -16,6 +16,10 @@ export default defineConfig({
   defineConstants: {
     API_BASE_URL: JSON.stringify(process.env.TARO_APP_API_BASE_URL || 'https://api.vorkweb.cn'),
   },
+  copy: {
+    patterns: [{ from: 'src/assets/hearth/', to: 'dist/assets/hearth/' }],
+    options: {},
+  },
   mini: {
     postcss: { pxtransform: { enable: false }, url: { enable: true, config: { limit: 1024 } } },
   },

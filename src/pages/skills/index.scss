@@ -169,6 +169,10 @@
   background: #0a1a32;
 }
 
+.skin-default .accent-ember .skill-emblem {
+  background: #3a170c;
+}
+
 .skin-default .accent-amber .skill-emblem {
   background: #f5a257;
 }
@@ -270,6 +274,12 @@
 .accent-aurora .skill-emblem {
   background: linear-gradient(145deg, #0b2444 0%, #0d3a4b 100%);
   border-color: rgba(46, 242, 184, 0.48);
+}
+
+.accent-ember .skill-emblem {
+  background: linear-gradient(145deg, #ff7b2c 0%, #9e2410 100%);
+  border-color: rgba(255, 214, 146, 0.68);
+  box-shadow: 0 6px 16px rgba(208, 72, 24, 0.42);
 }
 
 .accent-amber .skill-emblem {
@@ -794,6 +804,43 @@
   width: 6px;
   height: 6px;
   background: #ffd97d;
+}
+
+.emblem-hearth .hearth-flame-outer {
+  position: absolute;
+  top: 9px;
+  width: 18px;
+  height: 24px;
+  background: linear-gradient(180deg, #ffdd72 0%, #ff7a1f 68%, #d63218 100%);
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  box-shadow: 0 0 10px rgba(255, 160, 56, 0.65);
+}
+
+.emblem-hearth .hearth-flame-inner {
+  position: absolute;
+  top: 19px;
+  width: 9px;
+  height: 12px;
+  background: #fff3c4;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+}
+
+.emblem-hearth .hearth-log {
+  position: absolute;
+  bottom: 10px;
+  width: 28px;
+  height: 5px;
+  border-radius: 3px;
+  background: #472315;
+  border: 1px solid rgba(255, 188, 120, 0.45);
+}
+
+.emblem-hearth .hearth-log.log-a {
+  transform: rotate(-14deg);
+}
+
+.emblem-hearth .hearth-log.log-b {
+  transform: rotate(14deg);
 }
 
 .emblem-redgreen .rg-star {

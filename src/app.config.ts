@@ -9,6 +9,7 @@ export default defineAppConfig({
     'pages/newyear-wish/index',
     'pages/newyear-bingo/index',
     'pages/time-capsule/index',
+    'pages/hearth/index',
     'pages/index/index',
     'pages/verdict/index',
   ],

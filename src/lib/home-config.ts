@@ -97,7 +97,7 @@ export const DEFAULT_HOME_CONFIG: HomeRemoteConfig = {
       schedule: null,
       pet: 'zodiac',
       petYearOverride: null,
-      cards: ['eat', 'verdict'],
+      cards: ['eat', 'verdict', 'hearth'],
       easterEgg: null,
     },
     {
@@ -105,7 +105,7 @@ export const DEFAULT_HOME_CONFIG: HomeRemoteConfig = {
       schedule: null,
       pet: 'snowman',
       petYearOverride: null,
-      cards: ['christmas', 'eat', 'verdict'],
+      cards: ['christmas', 'hearth', 'eat', 'verdict'],
       easterEgg: { ...DEFAULT_WINTER_EGG },
     },
     {
@@ -113,7 +113,7 @@ export const DEFAULT_HOME_CONFIG: HomeRemoteConfig = {
       schedule: null,
       pet: 'lantern',
       petYearOverride: null,
-      cards: ['countdown', 'newyear-wish', 'newyear-bingo', 'eat', 'verdict'],
+      cards: ['countdown', 'newyear-wish', 'newyear-bingo', 'hearth', 'eat', 'verdict'],
       easterEgg: { ...DEFAULT_NEWYEAR_EGG },
     },
   ],

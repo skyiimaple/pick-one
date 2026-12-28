@@ -1,5 +1,6 @@
 export type SkillKey =
   | 'christmas'
+  | 'hearth'
   | 'eat'
   | 'verdict'
   | 'countdown'
@@ -12,12 +13,13 @@ export interface SkillItem {
   subtitle: string
   badge: string
   tag?: string
-  accent: 'aurora' | 'amber' | 'blue' | 'gold' | 'crimson' | 'vermilion'
+  accent: 'aurora' | 'ember' | 'amber' | 'blue' | 'gold' | 'crimson' | 'vermilion'
   url: string
 }
 
 export const PAGE_URLS = {
   christmas: '/pages/christmas/index',
+  hearth: '/pages/hearth/index',
   countdown: '/pages/countdown/index',
   'newyear-wish': '/pages/newyear-wish/index',
   'newyear-bingo': '/pages/newyear-bingo/index',
@@ -36,6 +38,15 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     tag: '节日',
     accent: 'aurora',
     url: PAGE_URLS.christmas,
+  },
+  {
+    key: 'hearth',
+    title: '重力壁炉',
+    subtitle: '五套手绘壁炉 · 反重力柴火',
+    badge: 'HEARTH',
+    tag: '冬夜',
+    accent: 'ember',
+    url: PAGE_URLS.hearth,
   },
   {
     key: 'countdown',

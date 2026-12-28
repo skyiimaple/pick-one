@@ -3,9 +3,10 @@ import { PAGE_URLS, SKILLS_CATALOG, preferredSkillKey } from './navigation'
 
 describe('navigation', () => {
   it('exposes the 2-column home catalog with festival and daily skills', () => {
-    expect(SKILLS_CATALOG).toHaveLength(6)
+    expect(SKILLS_CATALOG).toHaveLength(7)
     expect(SKILLS_CATALOG.map((item) => item.key)).toEqual([
       'christmas',
+      'hearth',
       'countdown',
       'newyear-wish',
       'newyear-bingo',
@@ -13,6 +14,7 @@ describe('navigation', () => {
       'verdict',
     ])
     expect(SKILLS_CATALOG.find((item) => item.key === 'christmas')?.tag).toBe('节日')
+    expect(SKILLS_CATALOG.find((item) => item.key === 'hearth')?.tag).toBe('冬夜')
     expect(SKILLS_CATALOG.find((item) => item.key === 'countdown')?.tag).toBe('元旦')
     expect(SKILLS_CATALOG.find((item) => item.key === 'newyear-wish')?.tag).toBe('元旦')
     expect(SKILLS_CATALOG.find((item) => item.key === 'newyear-bingo')?.tag).toBe('活动')
@@ -27,6 +29,7 @@ describe('navigation', () => {
       'christmas',
       'countdown',
       'eat',
+      'hearth',
       'newyear-bingo',
       'newyear-wish',
       'skills',

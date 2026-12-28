@@ -10,12 +10,22 @@ export interface HomeCardItem {
   subtitle: string
   badge: string
   tag?: string
-  accent: 'aurora' | 'amber' | 'blue' | 'redgreen' | 'gold' | 'crimson' | 'vermilion' | 'capsule'
+  accent:
+    | 'aurora'
+    | 'ember'
+    | 'amber'
+    | 'blue'
+    | 'redgreen'
+    | 'gold'
+    | 'crimson'
+    | 'vermilion'
+    | 'capsule'
   url: string
 }
 
 const registry: Record<HomeCardId, HomeCardItem> = {
   christmas: SKILLS_CATALOG.find((item) => item.key === 'christmas')!,
+  hearth: SKILLS_CATALOG.find((item) => item.key === 'hearth')!,
   countdown: SKILLS_CATALOG.find((item) => item.key === 'countdown')!,
   'newyear-wish': SKILLS_CATALOG.find((item) => item.key === 'newyear-wish')!,
   'newyear-bingo': SKILLS_CATALOG.find((item) => item.key === 'newyear-bingo')!,

@@ -137,15 +137,21 @@ const eggUnlocked = computed(() => {
 })
 
 const visibleCards = computed<HomeCardItem[]>(() => {
-  const base = activeTheme.value.cards
+  const list = [...activeTheme.value.cards]
+  if (!list.some((c) => c.key === 'hearth')) {
+    const hearthCard = getHomeCardById('hearth')
+    if (hearthCard) {
+      list.push(hearthCard)
+    }
+  }
   const egg = activeTheme.value.easterEgg
   if (egg && eggUnlocked.value) {
     const eggCard = getHomeCardById(egg.unlockCard)
-    if (eggCard && !base.some((c) => c.key === eggCard.key)) {
-      return [...base, eggCard]
+    if (eggCard && !list.some((c) => c.key === eggCard.key)) {
+      list.push(eggCard)
     }
   }
-  return base
+  return list
 })
 
 const snowLayout = ref(generateHomeSnowLayout(Math.max(3, visibleCards.value.length)))
@@ -427,6 +433,12 @@ useDidHide(() => {
                 <view class="xmas-top" />
                 <view class="xmas-mid" />
                 <view class="xmas-trunk" />
+              </template>
+              <template v-else-if="skill.key === 'hearth'">
+                <view class="hearth-flame-outer" />
+                <view class="hearth-flame-inner" />
+                <view class="hearth-log log-a" />
+                <view class="hearth-log log-b" />
               </template>
               <template v-else-if="skill.key === 'countdown'">
                 <view class="flip-emblem-card">
