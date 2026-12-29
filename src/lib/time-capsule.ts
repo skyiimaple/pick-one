@@ -3,15 +3,7 @@ import { readStats } from './decision-stats'
 
 export const TIME_CAPSULE_STORAGE_KEY = 'pickone_time_capsule_2027_v1'
 
-export const TIME_CAPSULE_EGG_CARD = {
-  key: 'time-capsule' as const,
-  title: '时光船票',
-  subtitle: '2026→2027 · 封存纪念胶囊',
-  badge: 'TICKET',
-  tag: '纪念',
-  accent: 'capsule' as const,
-  url: '/pages/time-capsule/index',
-}
+export { TIME_CAPSULE_EGG_CARD } from './egg-cards'
 
 export const CAPSULE_MEMORY_TAGS: readonly string[] = [
   '熬过难关',

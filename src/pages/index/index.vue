@@ -50,6 +50,7 @@ import {
   type StatusTag,
 } from '../../lib/prefs.ts'
 import { TASTE_KEY, loadTaste, parseTasteSkill, type TasteSkill } from '../../lib/taste.ts'
+import './index.scss'
 
 usePageShare('今天吃啥 · 摇一摇，决定这顿吃什么', '/pages/index/index')
 

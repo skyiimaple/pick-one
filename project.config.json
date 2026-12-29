@@ -30,7 +30,12 @@
   },
   "simulatorPluginLibVersion": {},
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "glob",
+        "value": "**/.DS_Store"
+      }
+    ],
     "include": []
   },
   "editorSetting": {},

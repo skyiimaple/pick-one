@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import Taro, { useDidHide, useDidShow, useReady } from '@tarojs/taro'
 import { onMounted, onUnmounted, ref } from 'vue'
-import { usePageShare } from '../../composables/use-page-share'
-import { createPageMotion, listenWhenReady } from '../../lib/motion'
-import { renderRedGreenTree, type Canvas2DContextLike } from '../../lib/redgreen-canvas'
+import { usePageShare } from '../../../composables/use-page-share'
+import { createPageMotion, listenWhenReady } from '../../../lib/motion'
+import { renderRedGreenTree, type Canvas2DContextLike } from '../../../lib/redgreen-canvas'
 import {
   createRedGreenState,
   drawRedGreenSlip,
@@ -12,11 +12,11 @@ import {
   triggerRedGreenParty,
   type RedGreenSlip,
   type RedGreenTreeState,
-} from '../../lib/redgreen-tree'
-import { createShakeDetector } from '../../lib/shake'
+} from '../../../lib/redgreen-tree'
+import { createShakeDetector } from '../../../lib/shake'
 import './index.scss'
 
-usePageShare('红配绿赛狗屁圣诞树 · 土到极致就是潮！', '/pages/redgreen-tree/index')
+usePageShare('红配绿赛狗屁圣诞树 · 土到极致就是潮！', '/subpackages/christmas/redgreen/index')
 
 interface Canvas2DNodeLike {
   width: number

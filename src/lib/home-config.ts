@@ -1,5 +1,5 @@
 import { HOME_CARD_REGISTRY, resolveHomeCards, type HomeCardId, type HomeCardItem } from './card-registry'
-import { RED_GREEN_EGG_KEY } from './redgreen-tree'
+import { RED_GREEN_EGG_KEY } from './egg-cards'
 import { zodiacForDate, zodiacForYear, type ZodiacMeta } from './zodiac'
 
 export const HOME_CONFIG_API_PATH = '/api/v1/miniapp/pick-one/config'

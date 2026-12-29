@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import Taro, { useDidHide, useDidShow } from '@tarojs/taro'
 import { nextTick, onMounted, onUnmounted, ref } from 'vue'
-import PosterPreviewModal from '../../components/PosterPreviewModal.vue'
-import { usePageShare } from '../../composables/use-page-share'
-import { createPageMotion, listenWhenReady } from '../../lib/motion'
+import PosterPreviewModal from '../../../components/PosterPreviewModal.vue'
+import { usePageShare } from '../../../composables/use-page-share'
+import { createPageMotion, listenWhenReady } from '../../../lib/motion'
 import {
   NEWYEAR_WISH_SLIPS,
   drawNewYearWish,
@@ -11,14 +11,14 @@ import {
   loadSavedNewYearWish,
   saveNewYearWish,
   type NewYearWishSlip,
-} from '../../lib/newyear-wish'
-import { storage } from '../../lib/platform'
-import { exportCanvasToTempFile, queryCanvas2DNode } from '../../lib/poster-save'
-import { createShakeDetector } from '../../lib/shake'
-import { shanghaiDate } from '../../shared/food'
+} from '../../../lib/newyear-wish'
+import { storage } from '../../../lib/platform'
+import { exportCanvasToTempFile, queryCanvas2DNode } from '../../../lib/poster-save'
+import { createShakeDetector } from '../../../lib/shake'
+import { shanghaiDate } from '../../../shared/date'
 import './index.scss'
 
-usePageShare('2027 年度第一签 · 揭封属于你的新年关键字', '/pages/newyear-wish/index')
+usePageShare('2027 年度第一签 · 揭封属于你的新年关键字', '/subpackages/newyear/wish/index')
 
 const savedInit = loadSavedNewYearWish(storage)
 const currentSlip = ref<NewYearWishSlip | null>(

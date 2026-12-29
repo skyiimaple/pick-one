@@ -17,10 +17,13 @@ export default defineConfig({
     API_BASE_URL: JSON.stringify(process.env.TARO_APP_API_BASE_URL || 'https://api.vorkweb.cn'),
   },
   copy: {
-    patterns: [{ from: 'src/assets/hearth/', to: 'dist/assets/hearth/' }],
+    patterns: [{ from: 'src/assets/hearth/', to: 'dist/subpackages/hearth/assets/' }],
     options: {},
   },
   mini: {
+    optimizeMainPackage: { enable: true },
+    minifyXML: { collapseWhitespace: true },
+    runtime: { enableInnerHTML: false },
     postcss: { pxtransform: { enable: false }, url: { enable: true, config: { limit: 1024 } } },
   },
 })

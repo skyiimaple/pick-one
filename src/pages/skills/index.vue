@@ -20,7 +20,7 @@ import {
 } from '../../lib/home-config'
 import { storage } from '../../lib/platform'
 import { generateHomeSnowLayout } from '../../lib/snow-layout'
-import { shanghaiDate } from '../../shared/food'
+import { shanghaiDate } from '../../shared/date'
 import './index.scss'
 
 usePageShare('PickOne · 选一个就好', '/pages/skills/index')

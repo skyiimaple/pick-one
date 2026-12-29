@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Taro, { useDidHide, useDidShow, useReady } from '@tarojs/taro'
 import { onMounted, onUnmounted, ref } from 'vue'
-import { usePageShare } from '../../composables/use-page-share'
+import { usePageShare } from '../../../composables/use-page-share'
 import {
   applyOrbitDrag,
   createAuroraState,
@@ -11,14 +11,14 @@ import {
   toggleAuroraBoost,
   triggerAuroraShake,
   type AuroraTreeState,
-} from '../../lib/aurora-tree'
-import { createAuroraWebGLRenderer, type AuroraWebGLRenderer } from '../../lib/aurora-webgl'
-import { drawChristmasSlip, type ChristmasSlip } from '../../lib/christmas-slips'
-import { createPageMotion, listenWhenReady } from '../../lib/motion'
-import { createShakeDetector } from '../../lib/shake'
+} from '../../../lib/aurora-tree'
+import { createAuroraWebGLRenderer, type AuroraWebGLRenderer } from '../../../lib/aurora-webgl'
+import { drawChristmasSlip, type ChristmasSlip } from '../../../lib/christmas-slips'
+import { createPageMotion, listenWhenReady } from '../../../lib/motion'
+import { createShakeDetector } from '../../../lib/shake'
 import './index.scss'
 
-usePageShare('冬夜极光粒子圣诞树 · 轻触树身摇一张圣诞小签', '/pages/christmas/index')
+usePageShare('冬夜极光粒子圣诞树 · 轻触树身摇一张圣诞小签', '/subpackages/christmas/aurora/index')
 
 interface WebGLCanvasNodeLike {
   width: number

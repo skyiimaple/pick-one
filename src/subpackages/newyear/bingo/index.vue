@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import Taro from '@tarojs/taro'
 import { computed, nextTick, ref } from 'vue'
-import PosterPreviewModal from '../../components/PosterPreviewModal.vue'
-import { usePageShare } from '../../composables/use-page-share'
+import PosterPreviewModal from '../../../components/PosterPreviewModal.vue'
+import { usePageShare } from '../../../composables/use-page-share'
 import {
   evaluateBingoProgress,
   loadBingoBoard,
@@ -12,12 +12,12 @@ import {
   toggleBingoDone,
   toggleBingoLock,
   type BingoBoard,
-} from '../../lib/newyear-bingo'
-import { storage } from '../../lib/platform'
-import { exportCanvasToTempFile, queryCanvas2DNode } from '../../lib/poster-save'
+} from '../../../lib/newyear-bingo'
+import { storage } from '../../../lib/platform'
+import { exportCanvasToTempFile, queryCanvas2DNode } from '../../../lib/poster-save'
 import './index.scss'
 
-usePageShare('2027 新年九宫格 · 来签收你的心愿 Bingo', '/pages/newyear-bingo/index')
+usePageShare('2027 新年九宫格 · 来签收你的心愿 Bingo', '/subpackages/newyear/bingo/index')
 
 const board = ref<BingoBoard>(loadBingoBoard(storage, 2027))
 const savingPoster = ref(false)

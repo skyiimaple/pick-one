@@ -1,18 +1,10 @@
-export const RED_GREEN_EGG_KEY = 'pickone_egg_redgreen_v1'
+import { RED_GREEN_EGG_CARD, RED_GREEN_EGG_KEY } from './egg-cards'
+
+export { RED_GREEN_EGG_CARD, RED_GREEN_EGG_KEY }
 
 export interface StorageLike {
   getItem(key: string): string | null
   setItem(key: string, value: string): void
-}
-
-export const RED_GREEN_EGG_CARD = {
-  key: 'redgreen' as const,
-  title: '红配绿树',
-  subtitle: '赛狗屁限定 · 土酷狂欢',
-  badge: 'EGG',
-  tag: '彩蛋',
-  accent: 'redgreen' as const,
-  url: '/pages/redgreen-tree/index',
 }
 
 export function isRedGreenEggUnlocked(storage: Pick<StorageLike, 'getItem'>): boolean {

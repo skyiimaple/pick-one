@@ -7,10 +7,10 @@ import type {
   Restaurant,
   StatusResponse,
 } from '../shared/types'
-import { HOME_CONFIG_API_PATH, type HomeRemoteConfig } from './home-config'
+import type { HomeRemoteConfig } from './home-config'
 
 export function fetchHomeConfig(): Promise<HomeRemoteConfig> {
-  return request<HomeRemoteConfig>(HOME_CONFIG_API_PATH)
+  return request<HomeRemoteConfig>('/api/v1/miniapp/pick-one/config')
 }
 
 export function fetchStatus(): Promise<StatusResponse> {

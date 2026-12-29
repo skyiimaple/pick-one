@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import Taro, { useDidHide, useDidShow, useReady } from '@tarojs/taro'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { usePageShare } from '../../composables/use-page-share'
-import { createHearthAudio } from '../../lib/hearth-audio'
+import { usePageShare } from '../../../composables/use-page-share'
+import { createHearthAudio } from '../../../lib/hearth-audio'
 import {
   computeRoomViewport,
   hitTestNormRect,
@@ -10,7 +10,7 @@ import {
   type HearthCanvas2DContextLike,
   type HearthImageLike,
   type RoomViewport,
-} from '../../lib/hearth-canvas'
+} from '../../../lib/hearth-canvas'
 import {
   HEARTH_THEMES,
   createHearthState,
@@ -25,10 +25,10 @@ import {
   triggerWindowGust,
   type HearthState,
   type HearthThemeId,
-} from '../../lib/hearth-engine'
+} from '../../../lib/hearth-engine'
 import './index.scss'
 
-usePageShare('Gravity Hearth · 五套手绘反重力壁炉', '/pages/hearth/index')
+usePageShare('Gravity Hearth · 五套手绘反重力壁炉', '/subpackages/hearth/index/index')
 
 interface Canvas2DNodeLike {
   width: number
@@ -192,13 +192,13 @@ function preloadImage(node: Canvas2DNodeLike, key: string, src: string) {
 }
 
 function preloadAllAssets(node: Canvas2DNodeLike) {
-  preloadImage(node, 'log-a', '/assets/hearth/log-a.png')
-  preloadImage(node, 'log-b', '/assets/hearth/log-b.png')
-  preloadImage(node, 'stocking-a', '/assets/hearth/stocking-a.png')
-  preloadImage(node, 'stocking-b', '/assets/hearth/stocking-b.png')
-  preloadImage(node, 'chair', '/assets/hearth/chair.png')
-  preloadImage(node, 'cat', '/assets/hearth/cat.png')
-  preloadImage(node, 'book', '/assets/hearth/book.png')
+  preloadImage(node, 'log-a', '/subpackages/hearth/assets/log-a.png')
+  preloadImage(node, 'log-b', '/subpackages/hearth/assets/log-b.png')
+  preloadImage(node, 'stocking-a', '/subpackages/hearth/assets/stocking-a.png')
+  preloadImage(node, 'stocking-b', '/subpackages/hearth/assets/stocking-b.png')
+  preloadImage(node, 'chair', '/subpackages/hearth/assets/chair.png')
+  preloadImage(node, 'cat', '/subpackages/hearth/assets/cat.png')
+  preloadImage(node, 'book', '/subpackages/hearth/assets/book.png')
   for (const theme of HEARTH_THEMES) {
     preloadImage(node, `room-${theme.id}`, theme.roomUrl)
     if (theme.windowBgUrl) {

@@ -1,6 +1,5 @@
+import { RED_GREEN_EGG_CARD, TIME_CAPSULE_EGG_CARD } from './egg-cards'
 import { SKILLS_CATALOG, type SkillKey } from './navigation'
-import { RED_GREEN_EGG_CARD } from './redgreen-tree'
-import { TIME_CAPSULE_EGG_CARD } from './time-capsule'
 
 export type HomeCardId = SkillKey | 'redgreen' | 'time-capsule'
 

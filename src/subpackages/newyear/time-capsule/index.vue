@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import Taro, { useDidShow } from '@tarojs/taro'
 import { computed, nextTick, ref } from 'vue'
-import PosterPreviewModal from '../../components/PosterPreviewModal.vue'
-import { usePageShare } from '../../composables/use-page-share'
-import { storage } from '../../lib/platform'
-import { exportCanvasToTempFile, queryCanvas2DNode } from '../../lib/poster-save'
+import PosterPreviewModal from '../../../components/PosterPreviewModal.vue'
+import { usePageShare } from '../../../composables/use-page-share'
+import { storage } from '../../../lib/platform'
+import { exportCanvasToTempFile, queryCanvas2DNode } from '../../../lib/poster-save'
 import {
   CAPSULE_MEMORY_TAGS,
   daysUntilCapsuleOpen,
@@ -12,10 +12,10 @@ import {
   sealTimeCapsule,
   unsealTimeCapsule,
   type TimeCapsuleRecord,
-} from '../../lib/time-capsule'
+} from '../../../lib/time-capsule'
 import './index.scss'
 
-usePageShare('2026→2027 跨年时光船票 · 封存给明年自己的信', '/pages/time-capsule/index')
+usePageShare('2026→2027 跨年时光船票 · 封存给明年自己的信', '/subpackages/newyear/time-capsule/index')
 
 const record = ref<TimeCapsuleRecord>(ensureTimeCapsule(storage))
 const selectedTags = ref<string[]>([...record.value.keywords])
@@ -94,7 +94,7 @@ function onUnsealCapsule() {
 }
 
 function goCountdown() {
-  void Taro.navigateTo({ url: '/pages/countdown/index' })
+  void Taro.navigateTo({ url: '/subpackages/newyear/countdown/index' })
 }
 
 function drawWrappedText(

@@ -3,15 +3,27 @@ export default defineAppConfig({
   requiredPrivateInfos: ['getLocation'],
   pages: [
     'pages/skills/index',
-    'pages/christmas/index',
-    'pages/redgreen-tree/index',
-    'pages/countdown/index',
-    'pages/newyear-wish/index',
-    'pages/newyear-bingo/index',
-    'pages/time-capsule/index',
-    'pages/hearth/index',
     'pages/index/index',
     'pages/verdict/index',
+  ],
+  subPackages: [
+    {
+      root: 'subpackages/hearth',
+      pages: ['index/index'],
+    },
+    {
+      root: 'subpackages/christmas',
+      pages: ['aurora/index', 'redgreen/index'],
+    },
+    {
+      root: 'subpackages/newyear',
+      pages: [
+        'countdown/index',
+        'wish/index',
+        'bingo/index',
+        'time-capsule/index',
+      ],
+    },
   ],
   window: {
     navigationBarTitleText: 'PickOne · 选一个就好',

@@ -29,7 +29,7 @@ describe('redgreen-tree', () => {
     expect(store.getItem(RED_GREEN_EGG_KEY)).toBe('1')
     expect(isRedGreenEggUnlocked(store)).toBe(true)
     expect(RED_GREEN_EGG_CARD.key).toBe('redgreen')
-    expect(RED_GREEN_EGG_CARD.url).toBe('/pages/redgreen-tree/index')
+    expect(RED_GREEN_EGG_CARD.url).toBe('/subpackages/christmas/redgreen/index')
   })
 
   it('draws hilarious slips without repeating the previous slip immediately', () => {

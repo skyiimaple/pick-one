@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Taro, { useDidHide, useDidShow } from '@tarojs/taro'
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
-import { usePageShare } from '../../composables/use-page-share'
+import { usePageShare } from '../../../composables/use-page-share'
 import {
   computeCountdownSnapshot,
   createDemoCountdownTarget,
@@ -12,12 +12,12 @@ import {
   stepFireworkState,
   type CountdownSnapshot,
   type FireworkState,
-} from '../../lib/countdown'
-import { storage } from '../../lib/platform'
-import { stampMidnightWitness } from '../../lib/time-capsule'
+} from '../../../lib/countdown'
+import { storage } from '../../../lib/platform'
+import { stampMidnightWitness } from '../../../lib/time-capsule'
 import './index.scss'
 
-usePageShare('2027 跨年翻页钟 · 一起倒数迎接新年', '/pages/countdown/index')
+usePageShare('2027 跨年翻页钟 · 一起倒数迎接新年', '/subpackages/newyear/countdown/index')
 
 interface FlipSlot {
   curr: string
@@ -397,7 +397,7 @@ function goBack() {
 function stampAndOpenCapsule() {
   stampMidnightWitness(storage)
   welcomeModalOpen.value = false
-  void Taro.navigateTo({ url: '/pages/time-capsule/index' })
+  void Taro.navigateTo({ url: '/subpackages/newyear/time-capsule/index' })
 }
 
 function keepWatchingFireworks() {

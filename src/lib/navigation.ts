@@ -18,11 +18,11 @@ export interface SkillItem {
 }
 
 export const PAGE_URLS = {
-  christmas: '/pages/christmas/index',
-  hearth: '/pages/hearth/index',
-  countdown: '/pages/countdown/index',
-  'newyear-wish': '/pages/newyear-wish/index',
-  'newyear-bingo': '/pages/newyear-bingo/index',
+  christmas: '/subpackages/christmas/aurora/index',
+  hearth: '/subpackages/hearth/index/index',
+  countdown: '/subpackages/newyear/countdown/index',
+  'newyear-wish': '/subpackages/newyear/wish/index',
+  'newyear-bingo': '/subpackages/newyear/bingo/index',
   skills: '/pages/skills/index',
   eat: '/pages/index/index',
   verdict: '/pages/verdict/index',
