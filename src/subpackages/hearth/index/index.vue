@@ -2,6 +2,7 @@
 import Taro, { useDidHide, useDidShow, useReady } from '@tarojs/taro'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { usePageShare } from '../../../composables/use-page-share'
+import { readDefaultAssetsBaseUrl, resolveHearthAssetCandidates } from '../../../lib/hearth-assets'
 import { createHearthAudio } from '../../../lib/hearth-audio'
 import {
   computeRoomViewport,
@@ -172,22 +173,23 @@ function tryLoadCandidates(node: Canvas2DNodeLike, key: string, candidates: stri
 function preloadImage(node: Canvas2DNodeLike, key: string, src: string) {
   if (readyKeys.has(key) || loadingKeys.has(key) || typeof node.createImage !== 'function') return
   loadingKeys.add(key)
-  const relPath = src.replace(/^\//, '')
-  const fallbackCandidates = [relPath, src]
-  // Resolve local package asset via getImageInfo first so iOS WeChat Canvas 2D decodes reliably.
+  const candidates = resolveHearthAssetCandidates(src, readDefaultAssetsBaseUrl())
+  const primary = candidates[0]
+  const rest = candidates.slice(1)
+  // Resolve primary asset via getImageInfo first so remote HTTPS and local package assets decode reliably on iOS WeChat Canvas 2D.
   if (typeof Taro.getImageInfo === 'function') {
     Taro.getImageInfo({
-      src,
+      src: primary,
       success: (res) => {
-        const resolved = res?.path ? [res.path, ...fallbackCandidates] : fallbackCandidates
+        const resolved = res?.path ? [res.path, ...candidates] : candidates
         tryLoadCandidates(node, key, resolved, 0)
       },
       fail: () => {
-        tryLoadCandidates(node, key, fallbackCandidates, 0)
+        tryLoadCandidates(node, key, rest.length > 0 ? rest : candidates, 0)
       },
     })
   } else {
-    tryLoadCandidates(node, key, fallbackCandidates, 0)
+    tryLoadCandidates(node, key, candidates, 0)
   }
 }
 
